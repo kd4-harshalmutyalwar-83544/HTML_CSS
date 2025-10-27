@@ -1,0 +1,147 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.container{
+    height:100vh;
+    width: 100vw;
+    overflow-x: none;
+    background-color: #e2e5eB;
+    background-image: linear-gradient(98deg, #e2e5eB 0%, #ffffff 100%);
+
+}
+
+.navContainer{
+    width: 100vw;
+    height: 100px;
+    /* background-color: rgba(113, 113, 154, 0.776); */
+    background-color: #0093E9;
+    background-image: linear-gradient(160deg, #0093E9 0%, #80DBC7 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+nav{
+    width: 100%;
+}
+
+#navList{
+  margin-left: 15px;
+  margin-right: 15px;
+  list-style-type: none;
+  font-size: 2.2rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+#navLogo{
+    font-size: 2.8rem;
+    color: white;
+}
+
+a{
+    text-decoration: none;
+    color: azure;
+}
+
+#navItems{
+  display: flex;
+  gap: 40px;
+}
+
+.footerBox{
+    width: 100%;
+    background-color: #0093E9;
+    background-image: linear-gradient(160deg, #0093E9 0%, #80DBC7 100%);
+    text-align: center;
+    min-height: 40px;
+}
+
+.footerBox p{
+    color: azure;
+    font-size: 2rem;
+}
+
+.contentBox{
+    width: 50%;
+    margin: auto;
+    border: 1px solid black;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+    padding: 3rem;
+    box-shadow: 0px 0px 30px black;
+}
+
+.item{
+   display: flex;
+   justify-content: space-around;
+   align-items: center;
+   
+}
+
+.rightBox{
+    position: relative;
+    overflow: hidden;
+    transition: all 3s linear 0s;
+
+}
+
+.rightBox .overlay{
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(36, 34, 34, 0.713);
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s linear 0s;
+}
+
+.rightBox .overlay:hover{
+    opacity: 1;
+}
+
+
+.rightBox .overlay span{
+    color: white;
+    font-size: 1.2rem;
+}
+
+.rightBox img{
+    border-radius: 20px;
+    transition: all 3s linear 0s;
+}
+
+.rightBox:hover{
+    transform: scale(1.2);
+}
+
+.leftBox{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.leftBox h2{
+    font-size: 2rem;
+}
+
+.ingBox{
+    font-size: 1.3rem;
+}
+
+.reciepeBox{
+    font-size: 1.1rem;
+}
+

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            background-color: beige;
+            height: 650px;
+            border: 2px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box{
+            --primary-color: brown;
+            --custom-width: 330px;
+            background-color: aquamarine;
+            width: var(--custom-width);
+            height:330px;
+            border: 1px solid var(--primary-color);
+            margin: 5px;
+            padding: 5px;
+            /* box-shadow: 10px 10px brown; */
+        }
+
+        #head1{
+           /* text-shadow: 2px 3px 2px white; */
+           /* text-shadow: yellow 6px 6px 2px; */
+           /* text-shadow: white 6px 6px; */
+           text-shadow: 6px 6px; /* by default shadow color is black*/
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <img src="https://img.freepik.com/free-photo/green-trees-near-body-water-daytime_395237-20.jpg?semt=ais_hybrid&w=740&q=80" height="150px"/>
+            <h2 id="head1">Welcome</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Modi officia a unde velit inventore. Quod totam perferendis ipsa minus itaque! Iusto numquam quia aut odio?</p>
+        </div>
+    </div>
+</body>
+</html>

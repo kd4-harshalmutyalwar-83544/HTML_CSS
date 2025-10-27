@@ -1,0 +1,176 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+.container{
+    height: 100vh;
+    width: 100vw;
+    /* background-color: #BA68C8; */
+    background-color: rgba(186, 104, 200, 0.7);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.navbar{
+    width: 100%;
+    height: 15%;
+    background-color: lightyellow;
+    /* padding: 1%; */
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+    padding: 1%;
+
+}
+
+.loginpage{
+    display: flex;
+    /* background-color: azure; */
+    background-color: #BA68C8;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    height: 90%;
+    width: 90%;
+    position: relative;
+    overflow: hidden;
+    /* background-color: aqua; */
+    border-radius: 10px;
+    /* box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px; */
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+
+}
+
+.navbar img{
+    height: 100%;
+}
+
+.leftPart {
+    height: 100%;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.leftPart img{
+    width: 70%;
+      filter: drop-shadow(6px 6px 12px rgba(0, 0, 0, 0.4));
+    /* background-color: lightyellow; */
+    /* height: 50%; */
+    /* box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px; */
+}
+
+    svg {
+}
+
+.rightPart{
+    height: 100%;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.loginCard {
+    height: 65%;
+    width: 55%;
+    background-color: azure;
+    /* gap: 30px; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6%;
+    /* gap: 30px; */
+    gap: 5%;
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+    
+}
+
+
+.loginCard input{
+    border-radius: 8px;
+    width:80%;
+    height: 12%;
+    font-size: 15px;
+    padding: 2%;
+
+}
+
+/* .loginCard h2{
+    font-size: 30px;
+} */
+
+/* Style 7
+   ----------------------------- */
+.loginCard h2 {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 300;
+  color: #222;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  display: grid;
+  grid-template-columns: 1fr max-content 1fr;
+  align-items: center;
+  grid-gap: 20px;
+}
+
+.loginCard h2::before,
+.loginCard h2::after {
+  content: "";
+  display: block;
+  border-bottom: 1px solid #c50000;
+  border-top: 1px solid #c50000;
+  height: 5px;
+  background-color: #f8f8f8;
+
+  grid-row: 1; /* ensures they are in the same row as the text */
+}
+
+.loginCard h2::before {
+  grid-column: 1; /* left line */
+}
+
+.loginCard h2::after {
+  grid-column: 3; /* right line */
+}
+
+
+
+.loginCard button{
+    width:80%;
+    height: 12%;
+    border-radius: 8px;
+    background-color: #BA68C8;
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+    font-size: 20px;
+    
+}
+
+
+
+/* cadetblue
+lemmonchiffon
+papayawhipp
+lightyellow
+
+style="fill:#BA68C8"
+fill:#BA68C8 opcaity 0.2
+*/
+
+
+
