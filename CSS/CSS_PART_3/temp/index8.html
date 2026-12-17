@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dynamic Report Dashboard</title>
+
+  <link rel="stylesheet" href="style5.css"/>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <i class="fa-solid fa-layer-group"></i>
+      <span>REPORTIFY</span>
+    </div>
+
+    <div class="menu">
+
+      <div class="menu-title">MAIN</div>
+
+      <a class="menu-item active">
+        <i class="fa-solid fa-table-columns"></i>
+        Dashboard
+      </a>
+
+      <a class="menu-item">
+        <i class="fa-solid fa-folder"></i>
+        Report Folders
+      </a>
+
+      <a class="menu-item">
+        <i class="fa-solid fa-file-circle-plus"></i>
+        Add Report
+      </a>
+
+      <a class="menu-item">
+        <i class="fa-solid fa-folder-plus"></i>
+        Add Folder
+      </a>
+
+      <a class="menu-item">
+        <i class="fa-solid fa-file-excel"></i>
+        Excel Upload
+      </a>
+
+      <div class="menu-title">WORKFLOW</div>
+
+      <a class="menu-item">
+        <i class="fa-solid fa-user-check"></i>
+        Checker Queue
+      </a>
+
+      <a class="menu-item">
+        <i class="fa-solid fa-clock"></i>
+        Pending Files
+      </a>
+
+      <a class="menu-item">
+        <i class="fa-solid fa-circle-check"></i>
+        Approved Reports
+      </a>
+
+      <a class="menu-item">
+        <i class="fa-solid fa-download"></i>
+        Download Reports
+      </a>
+
+      <div class="menu-title">ADMIN</div>
+
+      <a class="menu-item">
+        <i class="fa-solid fa-user-plus"></i>
+        Register User
+      </a>
+
+      <a class="menu-item">
+        <i class="fa-solid fa-user-lock"></i>
+        Access Control
+      </a>
+
+      <a class="menu-item">
+        <i class="fa-solid fa-gear"></i>
+        Settings
+      </a>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- TOP NAVBAR -->
+    <div class="topbar">
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search reports, folders..."/>
+      </div>
+
+      <div class="top-actions">
+
+        <div class="notification">
+          <i class="fa-regular fa-bell"></i>
+          <span>5</span>
+        </div>
+
+        <div class="profile">
+          <div class="profile-img">
+            <i class="fa-regular fa-user"></i>
+          </div>
+
+          <div>
+            <h4>Harshal</h4>
+            <p>Administrator</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="overview-grid">
+
+      <div class="overview-card">
+        <div>
+          <h2>248</h2>
+          <p>Total Reports</p>
+        </div>
+
+        <i class="fa-solid fa-file-lines"></i>
+      </div>
+
+      <div class="overview-card">
+        <div>
+          <h2>38</h2>
+          <p>Pending Approval</p>
+        </div>
+
+        <i class="fa-solid fa-clock"></i>
+      </div>
+
+      <div class="overview-card">
+        <div>
+          <h2>18</h2>
+          <p>Active Checkers</p>
+        </div>
+
+        <i class="fa-solid fa-user-check"></i>
+      </div>
+
+      <div class="overview-card">
+        <div>
+          <h2>97%</h2>
+          <p>Validation Accuracy</p>
+        </div>
+
+        <i class="fa-solid fa-chart-line"></i>
+      </div>
+
+    </section>
+
+    <!-- REPORT FOLDERS -->
+    <section class="section">
+
+      <div class="section-header">
+        <h3>Report Folders</h3>
+
+        <button class="add-btn">
+          <i class="fa-solid fa-plus"></i>
+          New Folder
+        </button>
+      </div>
+
+      <div class="folder-grid">
+
+        <div class="folder-card">
+          <div class="folder-top">
+            <i class="fa-solid fa-folder"></i>
+            <span>24 Files</span>
+          </div>
+
+          <h4>NHB Reports</h4>
+
+          <p>Dynamic banking reports and excel forms.</p>
+
+          <div class="folder-footer">
+            <span>Updated 2h ago</span>
+          </div>
+        </div>
+
+        <div class="folder-card">
+          <div class="folder-top">
+            <i class="fa-solid fa-folder"></i>
+            <span>14 Files</span>
+          </div>
+
+          <h4>Loan Settlement</h4>
+
+          <p>Settlement reports with approval workflow.</p>
+
+          <div class="folder-footer">
+            <span>Updated 4h ago</span>
+          </div>
+        </div>
+
+        <div class="folder-card">
+          <div class="folder-top">
+            <i class="fa-solid fa-folder"></i>
+            <span>42 Files</span>
+          </div>
+
+          <h4>Checker Queue</h4>
+
+          <p>Pending reports for checker approval.</p>
+
+          <div class="folder-footer">
+            <span>Updated 10m ago</span>
+          </div>
+        </div>
+
+        <div class="folder-card">
+          <div class="folder-top">
+            <i class="fa-solid fa-folder"></i>
+            <span>19 Files</span>
+          </div>
+
+          <h4>Audit Reports</h4>
+
+          <p>Audit and compliance dynamic files.</p>
+
+          <div class="folder-footer">
+            <span>Updated yesterday</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PENDING TABLE -->
+    <section class="section">
+
+      <div class="section-header">
+        <h3>Pending Files For Checker</h3>
+
+        <button class="view-btn">
+          View All
+        </button>
+      </div>
+
+      <div class="table-container">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Report Name</th>
+              <th>Uploaded By</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Checker</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>NHB_Loan_2026.xlsx</td>
+              <td>Harshal</td>
+              <td>13 May 2026</td>
+              <td><span class="status pending">Pending</span></td>
+              <td>Level 2</td>
+            </tr>
+
+            <tr>
+              <td>Settlement_Data.xlsx</td>
+              <td>Rahul</td>
+              <td>12 May 2026</td>
+              <td><span class="status approved">Approved</span></td>
+              <td>Level 3</td>
+            </tr>
+
+            <tr>
+              <td>Audit_Form.xlsx</td>
+              <td>Sneha</td>
+              <td>12 May 2026</td>
+              <td><span class="status review">In Review</span></td>
+              <td>Level 1</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

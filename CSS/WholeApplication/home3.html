@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautiful Home Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0; padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", sans-serif;
+}
+
+/* --------------------------------------
+     PAGE LOADER
+-----------------------------------------*/
+#loader {
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+}
+
+.spinner {
+    width:60px; height:60px;
+    border:6px solid #ddd;
+    border-top-color:#6a11cb;
+    border-radius:50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform:rotate(360deg); }
+}
+
+
+/* --------------------------------------
+     NAVBAR
+-----------------------------------------*/
+.navbar {
+    height: 65px;
+    background: linear-gradient(135deg, #4a90e2, #8a5ff5);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 20;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.logo { width: 45px; border-radius: 50%; }
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Notification Bell */
+.notify {
+    position:relative;
+    cursor:pointer;
+}
+
+.notify .badge {
+    position:absolute;
+    top:-5px;
+    right:-5px;
+    background:red;
+    width:18px; height:18px;
+    border-radius:50%;
+    font-size:11px;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.notify-dropdown {
+    position:absolute;
+    right:0;
+    top:45px;
+    background:white;
+    width:220px;
+    border-radius:10px;
+    padding:10px;
+    display:none;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.notify-dropdown div{
+    padding:8px;
+    border-bottom:1px solid #eee;
+}
+.notify-dropdown div:last-child{
+    border-bottom:none;
+}
+
+/* Live Clock */
+#clock{
+    font-size:16px;
+    font-weight:500;
+}
+
+
+/* Profile Dropdown */
+.profile-area { cursor:pointer; position:relative; display:flex; align-items:center; gap:8px;}
+.profile-img { width:35px; height:35px; border-radius:50%; }
+
+.dropdown {
+    position: absolute;
+    top: 48px;
+    right: 0;
+    background: #fff;
+    border-radius: 10px;
+    width: 150px;
+    display: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.dropdown a {
+    padding: 12px;
+    display: block;
+    text-decoration: none;
+    color: #444;
+}
+
+/* --------------------------------------
+     FLOATING GLASS SHAPES
+-----------------------------------------*/
+.glass-shape {
+    position:absolute;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(12px);
+    border-radius:50%;
+    animation: flow 12s infinite ease-in-out;
+}
+
+.glass1 { width:150px; height:150px; top:120px; left:10%; animation-duration:10s;}
+.glass2 { width:200px; height:200px; top:300px; right:8%; animation-duration:13s;}
+.glass3 { width:120px; height:120px; bottom:80px; left:30%; animation-duration:9s;}
+
+@keyframes flow {
+    0%   { transform:translateY(0); }
+    50%  { transform:translateY(-40px); }
+    100% { transform:translateY(0); }
+}
+
+
+/* --------------------------------------
+     SIDEBAR + HAMBURGER
+-----------------------------------------*/
+.hamburger {
+    position: fixed;
+    top: 75px;
+    left: 20px;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 25px;
+    cursor:pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index:10;
+}
+
+.sidebar {
+    position:fixed;
+    top:0; left:-250px;
+    width:220px;
+    height:100%;
+    background:#ffffffdd;
+    backdrop-filter:blur(10px);
+    padding-top:80px;
+    transition:.4s;
+    box-shadow:4px 0 12px rgba(0,0,0,0.25);
+}
+
+.menu-item {
+    padding:14px 20px;
+    margin:12px 0;
+    font-size:16px;
+    color:#222;
+    text-decoration:none;
+    border-radius:8px;
+    display:flex; gap:10px;
+    transition:.3s;
+    position:relative;
+}
+
+/* Glow border */
+.menu-item:hover {
+    background:#8a5ff5;
+    color:white;
+    box-shadow:0 0 10px #8a5ff5;
+    transform:translateX(10px);
+}
+
+
+/* --------------------------------------
+     MAIN CONTENT
+-----------------------------------------*/
+.main-content{
+    padding-top:160px;
+    text-align:center;
+}
+
+/* Typing animation */
+#welcomeText{
+    font-size:36px;
+    font-weight:600;
+    border-right:3px solid #444;
+    width:fit-content;
+    margin:auto;
+    white-space:nowrap;
+    overflow:hidden;
+    animation: typing 3s steps(25), blink .7s infinite;
+}
+
+@keyframes typing{
+    from{width:0}
+}
+@keyframes blink{
+    50%{border-color:transparent;}
+}
+
+.sub-text { font-size:18px; margin-top:10px; color:#444; }
+
+/* --------------------------------------
+     CARDS
+-----------------------------------------*/
+.card-container{
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:220px; height:150px;
+    border-radius:20px;
+    background:white;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 8px 12px rgba(0,0,0,0.15);
+    transition:.3s;
+    position:relative;
+}
+
+/* Pulse Glow */
+.card::after{
+    content:"";
+    position:absolute;
+    width:100%; height:100%;
+    border-radius:20px;
+    top:0; left:0;
+    box-shadow:0 0 15px rgba(138,95,245,.6);
+    opacity:0;
+    transition:.3s;
+}
+
+.card:hover::after{
+    opacity:1;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    background:linear-gradient(135deg, #4a90e2, #8a5ff5);
+    color:white;
+}
+
+.card i { font-size:35px; margin-bottom:10px; }
+
+</style>
+
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div id="loader">
+    <div class="spinner"></div>
+</div>
+
+<!-- FLOATING GLASS SHAPES -->
+<div class="glass-shape glass1"></div>
+<div class="glass-shape glass2"></div>
+<div class="glass-shape glass3"></div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="nav-left">
+        <img src="logo.png" class="logo">
+        <span class="brand">My App</span>
+    </div>
+
+    <div class="nav-right">
+        
+        <!-- Live Clock -->
+        <span id="clock"></span>
+
+        <!-- Notification -->
+        <div class="notify">
+            <i class="fa-solid fa-bell fa-lg"></i>
+            <span class="badge">3</span>
+
+            <div class="notify-dropdown">
+                <div>🔔 New message received</div>
+                <div>📁 File approved</div>
+                <div>⚙ System update available</div>
+            </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="profile-area">
+            <img src="user.png" class="profile-img">
+            <span class="username">Harshal</span>
+
+            <div class="dropdown">
+                <a href="#">Settings</a>
+                <a href="#">Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- HAMBURGER -->
+<div class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <a class="menu-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+    <a class="menu-item"><i class="fa-solid fa-users"></i> Users</a>
+    <a class="menu-item"><i class="fa-solid fa-folder"></i> Files</a>
+    <a class="menu-item"><i class="fa-solid fa-gear"></i> Settings</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <h1 id="welcomeText"></h1>
+    <p class="sub-text">Your dashboard overview is displayed below</p>
+
+    <div class="card-container">
+        <div class="card">
+            <i class="fa-solid fa-users"></i>
+            <h3>Users</h3>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-folder-open"></i>
+            <h3>Files</h3>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>Analytics</h3>
+        </div>
+    </div>
+</div>
+
+
+<script>
+/* ------------------ SHOW LOADER ------------------*/
+window.onload = function(){
+    setTimeout(()=> document.getElementById("loader").style.display="none", 1200);
+};
+
+
+/* ------------------ SIDEBAR ------------------*/
+const sidebar = document.getElementById("sidebar");
+document.getElementById("hamburger").addEventListener("click", ()=>{
+    sidebar.style.left = sidebar.style.left === "0px" ? "-250px" : "0px";
+});
+
+/* ------------------ PROFILE DROPDOWN ------------------*/
+const profile = document.querySelector(".profile-area");
+const dropdown = document.querySelector(".dropdown");
+
+profile.addEventListener("click", ()=>{
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+});
+
+/* Close when clicking outside */
+document.addEventListener("click", e => {
+    if(!profile.contains(e.target)){
+        dropdown.style.display="none";
+    }
+});
+
+/* ------------------ NOTIFICATION DROPDOWN ------------------*/
+document.querySelector(".notify").addEventListener("click", ()=>{
+    document.querySelector(".notify-dropdown").style.display =
+        document.querySelector(".notify-dropdown").style.display === "block" ? "none" : "block";
+});
+
+/* ------------------ LIVE CLOCK ------------------*/
+setInterval(()=>{
+    const t = new Date();
+    document.getElementById("clock").innerText =
+        t.toLocaleTimeString();
+}, 1000);
+
+/* ------------------ TYPING ANIMATION ------------------*/
+let text = "Welcome Back, Harshal";
+let idx = 0;
+
+function typing(){
+    if(idx < text.length){
+        document.getElementById("welcomeText").innerText += text[idx];
+        idx++;
+        setTimeout(typing,100);
+    }
+}
+typing();
+
+</script>
+
+</body>
+</html>

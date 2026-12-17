@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approval Page</title>
+    <link rel="stylesheet" href="Approval.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Approval Dashboard</h2>
+
+        <div class="top-bar">
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="btn pending">Pending</button>
+                <button class="btn completed">Completed</button>
+                <button class="btn rejected">Rejected</button>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-box">
+                <input type="text" placeholder="Search login/user..." />
+                <button class="search-btn">Search</button>
+            </div>
+
+        </div>
+
+        <!-- Status Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Login/User</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                    <td>John123</td>
+                    <td><span class="badge pending">Pending</span></td>
+                    <td>2025-01-15</td>
+                    <td><button class="action-btn">View</button></td>
+                </tr>
+
+                <tr>
+                    <td>Riya07</td>
+                    <td><span class="badge completed">Completed</span></td>
+                    <td>2025-01-14</td>
+                    <td><button class="action-btn">View</button></td>
+                </tr>
+
+                <tr>
+                    <td>Kartik99</td>
+                    <td><span class="badge rejected">Rejected</span></td>
+                    <td>2025-01-13</td>
+                    <td><button class="action-btn">View</button></td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+</html>

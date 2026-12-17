@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dynamic Excel Report UI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#eef3fb;
+      padding:30px;
+      overflow:hidden;
+    }
+
+    .main-wrapper{
+      width:100%;
+      height:calc(100vh - 60px);
+      background:white;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 10px 35px rgba(27,39,94,0.08);
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* ================= HEADER ================= */
+
+    .topbar{
+      height:85px;
+      min-height:85px;
+      background:white;
+      border-bottom:1px solid #edf0f6;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 30px;
+    }
+
+    .left-top{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+
+    .excel-icon{
+      width:58px;
+      height:58px;
+      border-radius:18px;
+      background:linear-gradient(135deg,#1d9f5f,#107c41);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-size:28px;
+      box-shadow:0 8px 20px rgba(16,124,65,0.25);
+    }
+
+    .title-box h2{
+      font-size:26px;
+      color:#1d2746;
+      margin-bottom:4px;
+    }
+
+    .title-box p{
+      font-size:14px;
+      color:#7f8ba7;
+    }
+
+    .top-actions{
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+
+    .search-box{
+      width:320px;
+      height:48px;
+      background:#f5f7fb;
+      border:1px solid #e5eaf3;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      padding:0 16px;
+      gap:12px;
+    }
+
+    .search-box i{
+      color:#7f8ba7;
+    }
+
+    .search-box input{
+      width:100%;
+      border:none;
+      background:transparent;
+      outline:none;
+      color:#444;
+      font-size:14px;
+    }
+
+    .profile{
+      width:46px;
+      height:46px;
+      border-radius:50%;
+      overflow:hidden;
+      border:3px solid #f2f4fa;
+    }
+
+    .profile img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* ================= CONTENT ================= */
+
+    .content-area{
+      flex:1;
+      background:#f5f8fe;
+      padding:28px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* ================= INFO CARD ================= */
+
+    .info-card{
+      width:100%;
+      background:white;
+      border-radius:18px;
+      padding:22px 28px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:24px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.04);
+      border:1px solid #edf1f7;
+    }
+
+    .info-left{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+
+    .file-badge{
+      width:62px;
+      height:62px;
+      border-radius:16px;
+      background:#e7fff0;
+      color:#0f9a58;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:28px;
+    }
+
+    .info-text h3{
+      color:#24304e;
+      margin-bottom:6px;
+      font-size:20px;
+    }
+
+    .info-text p{
+      color:#8a95ad;
+      font-size:14px;
+    }
+
+    .status{
+      padding:10px 20px;
+      border-radius:30px;
+      background:#edf5ff;
+      color:#2f73d9;
+      font-weight:600;
+      font-size:14px;
+    }
+
+    /* ================= EXCEL SECTION ================= */
+
+    .excel-wrapper{
+      flex:1;
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid #e8edf7;
+      box-shadow:0 6px 18px rgba(0,0,0,0.05);
+      display:flex;
+      flex-direction:column;
+    }
+
+    .excel-toolbar{
+      min-height:68px;
+      background:white;
+      border-bottom:1px solid #edf1f7;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 22px;
+      flex-wrap:wrap;
+      gap:15px;
+    }
+
+    .toolbar-left{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .toolbar-btn{
+      height:42px;
+      padding:0 18px;
+      border-radius:10px;
+      border:1px solid #dfe6f2;
+      background:white;
+      cursor:pointer;
+      font-weight:500;
+      color:#384866;
+      transition:0.3s;
+    }
+
+    .toolbar-btn:hover{
+      background:#f4f7fc;
+    }
+
+    .toolbar-btn i{
+      margin-right:8px;
+    }
+
+    .sheet-title{
+      font-size:15px;
+      color:#6b7690;
+      font-weight:500;
+    }
+
+    /* ================= SCROLLABLE TABLE ================= */
+
+    .table-scroll{
+      flex:1;
+      overflow:auto;
+      background:white;
+    }
+
+    .table-scroll::-webkit-scrollbar{
+      width:10px;
+      height:10px;
+    }
+
+    .table-scroll::-webkit-scrollbar-thumb{
+      background:#c8d2e6;
+      border-radius:20px;
+    }
+
+    .table-scroll::-webkit-scrollbar-track{
+      background:#eef2fa;
+    }
+
+    table{
+      border-collapse:collapse;
+      min-width:1800px;
+      width:max-content;
+    }
+
+    thead{
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    th{
+      background:#f5f7fc;
+      color:#27324e;
+      font-size:14px;
+      font-weight:600;
+      padding:16px 18px;
+      border:1px solid #e5eaf3;
+      text-align:left;
+      white-space:nowrap;
+    }
+
+    td{
+      padding:15px 18px;
+      border:1px solid #edf1f7;
+      color:#4b5877;
+      font-size:14px;
+      white-space:nowrap;
+      background:white;
+    }
+
+    tr:hover td{
+      background:#f8fbff;
+    }
+
+    .amount{
+      color:#0f9a58;
+      font-weight:600;
+    }
+
+    .pending{
+      color:#ff7a00;
+      font-weight:600;
+    }
+
+    .approved{
+      color:#2563eb;
+      font-weight:600;
+    }
+
+    .rejected{
+      color:#dc2626;
+      font-weight:600;
+    }
+
+    /* ================= FOOTER BUTTONS ================= */
+
+    .bottom-actions{
+      min-height:95px;
+      background:white;
+      border-top:1px solid #edf1f7;
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:18px;
+      padding:0 28px;
+      flex-wrap:wrap;
+    }
+
+    .action-btn{
+      min-width:170px;
+      height:52px;
+      border:none;
+      border-radius:14px;
+      cursor:pointer;
+      font-size:15px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .upload-btn{
+      background:#edf5ff;
+      color:#2563eb;
+    }
+
+    .upload-btn:hover{
+      background:#dbeafe;
+    }
+
+    .download-btn{
+      background:#fff5e8;
+      color:#ff7a00;
+    }
+
+    .download-btn:hover{
+      background:#ffe9c9;
+    }
+
+    .save-btn{
+      background:linear-gradient(135deg,#2563eb,#1749b8);
+      color:white;
+      box-shadow:0 8px 18px rgba(37,99,235,0.25);
+    }
+
+    .save-btn:hover{
+      transform:translateY(-2px);
+    }
+
+    .action-btn i{
+      margin-right:10px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:1100px){
+
+      body{
+        padding:15px;
+      }
+
+      .search-box{
+        width:220px;
+      }
+
+      .title-box h2{
+        font-size:22px;
+      }
+
+      .info-card{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:18px;
+      }
+    }
+
+    @media(max-width:768px){
+
+      .topbar{
+        height:auto;
+        padding:20px;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:18px;
+      }
+
+      .top-actions{
+        width:100%;
+        justify-content:space-between;
+      }
+
+      .search-box{
+        width:100%;
+      }
+
+      .excel-toolbar{
+        padding:16px;
+      }
+
+      .bottom-actions{
+        justify-content:center;
+        padding:18px;
+      }
+
+      .action-btn{
+        width:100%;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+
+  <!-- TOP HEADER -->
+
+  <div class="topbar">
+
+    <div class="left-top">
+
+      <div class="excel-icon">
+        <i class="fa-solid fa-file-excel"></i>
+      </div>
+
+      <div class="title-box">
+        <h2>Dynamic Excel Report</h2>
+        <p>Scrollable dynamic structure with responsive layout</p>
+      </div>
+
+    </div>
+
+    <div class="top-actions">
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search reports...">
+      </div>
+
+      <div class="profile">
+        <img src="https://i.pravatar.cc/100?img=5">
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+
+  <div class="content-area">
+
+    <!-- INFO CARD -->
+
+    <div class="info-card">
+
+      <div class="info-left">
+
+        <div class="file-badge">
+          <i class="fa-solid fa-table"></i>
+        </div>
+
+        <div class="info-text">
+          <h3>Uploaded Excel Structure</h3>
+          <p>Your excel data structure can be different every time with dynamic rows & columns</p>
+        </div>
+
+      </div>
+
+      <div class="status">
+        Dynamic Sheet Loaded
+      </div>
+
+    </div>
+
+    <!-- EXCEL SECTION -->
+
+    <div class="excel-wrapper">
+
+      <!-- TOOLBAR -->
+
+      <div class="excel-toolbar">
+
+        <div class="toolbar-left">
+
+          <button class="toolbar-btn">
+            <i class="fa-solid fa-filter"></i>
+            Filter
+          </button>
+
+          <button class="toolbar-btn">
+            <i class="fa-solid fa-sort"></i>
+            Sort
+          </button>
+
+          <button class="toolbar-btn">
+            <i class="fa-solid fa-eye"></i>
+            Preview
+          </button>
+
+        </div>
+
+        <div class="sheet-title">
+          NHB_Report_Final.xlsx
+        </div>
+
+      </div>
+
+      <!-- SCROLLABLE TABLE -->
+
+      <div class="table-scroll">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Loan ID</th>
+              <th>Customer Name</th>
+              <th>Branch</th>
+              <th>State</th>
+              <th>Loan Type</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Created Date</th>
+              <th>Updated Date</th>
+              <th>Checker</th>
+              <th>Approver</th>
+              <th>Region</th>
+              <th>Category</th>
+              <th>EMI</th>
+              <th>Interest</th>
+              <th>Tenure</th>
+              <th>File Status</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>LN001245</td>
+              <td>Rahul Sharma</td>
+              <td>Mumbai</td>
+              <td>Maharashtra</td>
+              <td>Home Loan</td>
+              <td class="amount">₹ 24,00,000</td>
+              <td class="approved">Approved</td>
+              <td>01-05-2026</td>
+              <td>05-05-2026</td>
+              <td>Ajay</td>
+              <td>Vikas</td>
+              <td>West</td>
+              <td>Retail</td>
+              <td>₹ 25,000</td>
+              <td>8.2%</td>
+              <td>20 Years</td>
+              <td>Uploaded</td>
+              <td>Verified Successfully</td>
+            </tr>
+
+            <tr>
+              <td>LN001246</td>
+              <td>Priya Mehta</td>
+              <td>Pune</td>
+              <td>Maharashtra</td>
+              <td>Business Loan</td>
+              <td class="amount">₹ 15,50,000</td>
+              <td class="pending">Pending</td>
+              <td>03-05-2026</td>
+              <td>06-05-2026</td>
+              <td>Karan</td>
+              <td>-</td>
+              <td>West</td>
+              <td>SME</td>
+              <td>₹ 18,200</td>
+              <td>9.1%</td>
+              <td>12 Years</td>
+              <td>Pending Review</td>
+              <td>Waiting for approval</td>
+            </tr>
+
+            <tr>
+              <td>LN001247</td>
+              <td>Amit Patel</td>
+              <td>Ahmedabad</td>
+              <td>Gujarat</td>
+              <td>Car Loan</td>
+              <td class="amount">₹ 8,20,000</td>
+              <td class="rejected">Rejected</td>
+              <td>05-05-2026</td>
+              <td>08-05-2026</td>
+              <td>Neha</td>
+              <td>Rohit</td>
+              <td>West</td>
+              <td>Retail</td>
+              <td>₹ 12,000</td>
+              <td>10.5%</td>
+              <td>7 Years</td>
+              <td>Rejected</td>
+              <td>Document mismatch</td>
+            </tr>
+
+            <!-- ADD MORE ROWS -->
+            <!-- VERTICAL SCROLL WILL COME -->
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- FOOTER BUTTONS -->
+
+      <div class="bottom-actions">
+
+        <button class="action-btn upload-btn">
+          <i class="fa-solid fa-upload"></i>
+          Upload File
+        </button>
+
+        <button class="action-btn download-btn">
+          <i class="fa-solid fa-download"></i>
+          Download
+        </button>
+
+        <button class="action-btn save-btn">
+          <i class="fa-solid fa-floppy-disk"></i>
+          Save Report
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

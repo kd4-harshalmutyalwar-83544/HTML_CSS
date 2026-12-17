@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>40 Field Registration Form</title>
+    <link rel="stylesheet" href="ApplicationFinal.css">
+</head>
+<body>
+
+    <!-- Sidebar Toggle -->
+    <div class="hamburger" onclick="toggleSidebar()">☰</div>
+
+    <!-- Slide-Out Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <h3>Actions</h3>
+
+        <button class="side-btn upload">Upload File</button>
+        <button class="side-btn edit">Edit</button>
+        <button class="side-btn negotiation">Renegotiation</button>
+        <button class="side-btn approve">Approve</button>
+        <button class="side-btn reject">Reject</button>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main" class="main-content">
+        <h2>Employee Registration Form (40 Fields)</h2>
+
+        <form class="reg-form">
+
+            <!-- SECTION 1 : PERSONAL INFO -->
+            <h3 class="section-title">Personal Information</h3>
+
+            <label>First Name</label><input type="text">
+            <label>Middle Name</label><input type="text">
+            <label>Last Name</label><input type="text">
+            <label>Date of Birth</label><input type="date">
+            <label>Gender</label>
+            <select>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+            <label>Marital Status</label>
+            <select>
+                <option>Single</option>
+                <option>Married</option>
+                <option>Divorced</option>
+            </select>
+            <label>Blood Group</label><input type="text">
+
+            <!-- SECTION 2 : CONTACT INFO -->
+            <h3 class="section-title">Contact Details</h3>
+
+            <label>Email Address</label><input type="email">
+            <label>Alternate Email</label><input type="email">
+            <label>Phone Number</label><input type="text">
+            <label>Alternate Phone</label><input type="text">
+
+            <!-- SECTION 3 : ADDRESS -->
+            <h3 class="section-title">Address Information</h3>
+
+            <label>Current Address</label><textarea rows="3"></textarea>
+            <label>Permanent Address</label><textarea rows="3"></textarea>
+            <label>City</label><input type="text">
+            <label>State</label><input type="text">
+            <label>Pincode</label><input type="text">
+            <label>Nationality</label><input type="text">
+
+            <!-- SECTION 4 : IDENTIFICATION -->
+            <h3 class="section-title">Identification</h3>
+
+            <label>Aadhar Number</label><input type="text">
+            <label>PAN Number</label><input type="text">
+            <label>Passport Number</label><input type="text">
+            <label>Driving License No.</label><input type="text">
+
+            <!-- SECTION 5 : EMPLOYMENT DETAILS -->
+            <h3 class="section-title">Employment Details</h3>
+
+            <label>Employee ID</label><input type="text">
+            <label>Joining Date</label><input type="date">
+            <label>Department</label><input type="text">
+            <label>Designation</label><input type="text">
+            <label>Work Location</label><input type="text">
+            <label>Shift Timing</label><input type="text">
+
+            <!-- SECTION 6 : BANK DETAILS -->
+            <h3 class="section-title">Bank Details</h3>
+
+            <label>Bank Name</label><input type="text">
+            <label>Account Number</label><input type="text">
+            <label>IFSC Code</label><input type="text">
+            <label>Branch</label><input type="text">
+
+            <!-- SECTION 7 : EMERGENCY CONTACT -->
+            <h3 class="section-title">Emergency Contact</h3>
+
+            <label>Emergency Contact Name</label><input type="text">
+            <label>Relation</label><input type="text">
+            <label>Emergency Phone</label><input type="text">
+
+            <!-- SECTION 8 : DOCUMENT UPLOADS -->
+            <h3 class="section-title">Documents</h3>
+
+            <label>Photo Upload</label><input type="file">
+            <label>ID Proof Upload</label><input type="file">
+            <label>Resume Upload</label><input type="file">
+
+            <!-- SECTION 9 : AGREEMENTS -->
+            <label class="chk">
+                <input type="checkbox"> I confirm all information provided is correct.
+            </label>
+
+            <!-- SUBMIT -->
+            <button class="submit-btn">Submit</button>
+
+        </form>
+    </div>
+
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("open");
+    document.getElementById("main").classList.toggle("shrink");
+}
+</script>
+
+</body>
+</html>

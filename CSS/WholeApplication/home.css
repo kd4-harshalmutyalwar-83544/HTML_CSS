@@ -1,0 +1,162 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f1f1f1;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 60px;
+    background: #4a90e2;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    width: 40px;
+    border-radius: 50%;
+}
+
+.nav-right {
+    position: relative;
+    cursor: pointer;
+}
+
+.username {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    background: white;
+    color: #333;
+    border-radius: 10px;
+    width: 150px;
+    display: none;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.18);
+}
+
+.dropdown a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    color: #333;
+}
+
+.dropdown a:hover {
+    background: #f2f2f2;
+}
+
+/* HAMBURGER */
+.hamburger {
+    position: fixed;
+    top: 70px;
+    left: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    background: #ffffffcc;
+    padding: 10px 16px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 9;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    top: 60px;
+    left: -250px;
+    width: 220px;
+    height: 100%;
+    background: #ffffffdd;
+    backdrop-filter: blur(7px);
+    padding-top: 30px;
+    transition: 0.4s;
+    box-shadow: 3px 0 10px rgba(0,0,0,0.2);
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px 20px;
+    font-size: 15px;
+    color: #333;
+    text-decoration: none;
+    margin: 10px 0;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+/* Stylish hover */
+.sidebar a:hover {
+    background: #4a90e2;
+    color: #fff;
+    transform: translateX(5px);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    padding-top: 120px;
+    text-align: center;
+}
+
+.welcome-text {
+    font-size: 40px;
+    font-weight: 600;
+    animation: fadeIn 1.5s ease;
+}
+
+.sub-text {
+    font-size: 18px;
+    color: #555;
+    margin-top: 10px;
+    animation: fadeIn 2s ease;
+}
+
+/* Cool Animated Circle */
+.circle-animation {
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(135deg, #4a90e2, #9013fe);
+    border-radius: 50%;
+    margin: 40px auto;
+    animation: floating 3s infinite ease-in-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes floating {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-20px);}
+    100% {transform: translateY(0);}
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .welcome-text { font-size: 28px; }
+    .circle-animation { width: 130px; height: 130px; }
+}

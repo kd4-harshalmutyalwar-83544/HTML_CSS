@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secure Bank Login</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+      linear-gradient(rgba(8,15,35,0.85), rgba(8,15,35,0.92)),
+      url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+      overflow:hidden;
+      padding:20px;
+    }
+
+    .background-shape{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(70px);
+      opacity:0.35;
+      z-index:0;
+    }
+
+    .shape1{
+      width:300px;
+      height:300px;
+      background:#00c6ff;
+      top:-100px;
+      left:-100px;
+    }
+
+    .shape2{
+      width:350px;
+      height:350px;
+      background:#005bea;
+      bottom:-120px;
+      right:-120px;
+    }
+
+    .login-container{
+      width:100%;
+      max-width:1150px;
+      min-height:650px;
+      display:flex;
+      border-radius:28px;
+      overflow:hidden;
+      backdrop-filter:blur(18px);
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+      box-shadow:
+      0 25px 60px rgba(0,0,0,0.45);
+      position:relative;
+      z-index:1;
+    }
+
+    /* LEFT SIDE */
+
+    .left-panel{
+      flex:1;
+      padding:60px;
+      color:white;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      position:relative;
+      background:
+      linear-gradient(135deg,
+      rgba(0,91,234,0.85),
+      rgba(0,198,255,0.55));
+    }
+
+    .bank-badge{
+      width:70px;
+      height:70px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.15);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:30px;
+      margin-bottom:30px;
+      border:1px solid rgba(255,255,255,0.2);
+      backdrop-filter:blur(10px);
+    }
+
+    .left-panel h1{
+      font-size:48px;
+      line-height:1.2;
+      margin-bottom:18px;
+      font-weight:700;
+    }
+
+    .left-panel p{
+      font-size:15px;
+      line-height:1.9;
+      color:rgba(255,255,255,0.88);
+      max-width:500px;
+    }
+
+    .security-cards{
+      margin-top:40px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+    }
+
+    .card{
+      padding:18px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter:blur(12px);
+      transition:0.3s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      background:rgba(255,255,255,0.18);
+    }
+
+    .card h3{
+      font-size:15px;
+      margin-bottom:8px;
+    }
+
+    .card p{
+      font-size:12px;
+      line-height:1.7;
+    }
+
+    /* RIGHT SIDE */
+
+    .right-panel{
+      width:470px;
+      background:#ffffff;
+      padding:55px 45px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      position:relative;
+    }
+
+    .top-text{
+      text-align:right;
+      font-size:13px;
+      color:#777;
+      margin-bottom:35px;
+    }
+
+    .top-text a{
+      color:#005bea;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    .login-title{
+      margin-bottom:35px;
+    }
+
+    .login-title h2{
+      font-size:34px;
+      color:#111827;
+      margin-bottom:10px;
+    }
+
+    .login-title p{
+      font-size:14px;
+      color:#6b7280;
+      line-height:1.7;
+    }
+
+    .input-group{
+      margin-bottom:22px;
+      position:relative;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:8px;
+      font-size:14px;
+      color:#374151;
+      font-weight:500;
+    }
+
+    .input-group input{
+      width:100%;
+      height:58px;
+      border:none;
+      outline:none;
+      border-radius:16px;
+      padding:0 18px;
+      background:#f3f6fb;
+      font-size:15px;
+      transition:0.3s ease;
+      border:2px solid transparent;
+    }
+
+    .input-group input:focus{
+      border-color:#005bea;
+      background:white;
+      box-shadow:0 0 0 5px rgba(0,91,234,0.08);
+    }
+
+    .options{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:28px;
+      font-size:14px;
+    }
+
+    .remember{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:#4b5563;
+    }
+
+    .forgot{
+      color:#005bea;
+      text-decoration:none;
+      font-weight:500;
+    }
+
+    .login-btn{
+      width:100%;
+      height:58px;
+      border:none;
+      border-radius:16px;
+      background:linear-gradient(to right,#005bea,#00c6ff);
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s ease;
+      box-shadow:0 15px 25px rgba(0,91,234,0.25);
+    }
+
+    .login-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 20px 35px rgba(0,91,234,0.35);
+    }
+
+    .divider{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      margin:30px 0;
+      color:#9ca3af;
+      font-size:13px;
+    }
+
+    .divider::before,
+    .divider::after{
+      content:"";
+      flex:1;
+      height:1px;
+      background:#e5e7eb;
+    }
+
+    .bottom-features{
+      display:flex;
+      justify-content:space-between;
+      gap:15px;
+    }
+
+    .feature-box{
+      flex:1;
+      background:#f8fafc;
+      padding:16px;
+      border-radius:16px;
+      text-align:center;
+      transition:0.3s;
+      border:1px solid #eef2f7;
+    }
+
+    .feature-box:hover{
+      transform:translateY(-4px);
+      background:#eef6ff;
+    }
+
+    .feature-box h4{
+      font-size:13px;
+      color:#111827;
+      margin-bottom:5px;
+    }
+
+    .feature-box span{
+      font-size:12px;
+      color:#6b7280;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:980px){
+
+      .login-container{
+        flex-direction:column;
+        max-width:600px;
+      }
+
+      .left-panel{
+        padding:45px 30px;
+      }
+
+      .left-panel h1{
+        font-size:36px;
+      }
+
+      .right-panel{
+        width:100%;
+        padding:40px 28px;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .security-cards{
+        grid-template-columns:1fr;
+      }
+
+      .bottom-features{
+        flex-direction:column;
+      }
+
+      .left-panel h1{
+        font-size:30px;
+      }
+
+      .login-title h2{
+        font-size:28px;
+      }
+
+      .options{
+        flex-direction:column;
+        gap:12px;
+        align-items:flex-start;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="background-shape shape1"></div>
+  <div class="background-shape shape2"></div>
+
+  <div class="login-container">
+
+    <!-- LEFT -->
+
+    <div class="left-panel">
+
+      <div class="bank-badge">🏦</div>
+
+      <h1>Secure Digital Banking Experience</h1>
+
+      <p>
+        Access your banking dashboard securely with enterprise-grade
+        protection, smart monitoring, and modern financial tools
+        designed for next-generation banking systems.
+      </p>
+
+      <div class="security-cards">
+
+        <div class="card">
+          <h3>🔐 Multi-Layer Security</h3>
+          <p>Advanced encryption and fraud protection for safe transactions.</p>
+        </div>
+
+        <div class="card">
+          <h3>⚡ Instant Banking</h3>
+          <p>Fast login, quick transfers, and real-time transaction updates.</p>
+        </div>
+
+        <div class="card">
+          <h3>📱 Smart Access</h3>
+          <p>Responsive design with seamless experience on all devices.</p>
+        </div>
+
+        <div class="card">
+          <h3>🛡 Trusted Platform</h3>
+          <p>Built with modern banking standards and secure authentication.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right-panel">
+
+      <div class="top-text">
+        Need help? <a href="#">Contact Support</a>
+      </div>
+
+      <div class="login-title">
+        <h2>Welcome Back</h2>
+        <p>
+          Sign in to continue to your secure banking portal.
+        </p>
+      </div>
+
+      <form>
+
+        <div class="input-group">
+          <label>Customer ID / Email</label>
+          <input type="text" placeholder="Enter your customer ID">
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" placeholder="Enter your password">
+        </div>
+
+        <div class="options">
+
+          <div class="remember">
+            <input type="checkbox">
+            <span>Remember me</span>
+          </div>
+
+          <a href="#" class="forgot">Forgot Password?</a>
+
+        </div>
+
+        <button class="login-btn">
+          Secure Login
+        </button>
+
+      </form>
+
+      <div class="divider">
+        Security Features
+      </div>
+
+      <div class="bottom-features">
+
+        <div class="feature-box">
+          <h4>Face ID</h4>
+          <span>Biometric Login</span>
+        </div>
+
+        <div class="feature-box">
+          <h4>OTP Verify</h4>
+          <span>2-Step Security</span>
+        </div>
+
+        <div class="feature-box">
+          <h4>24/7</h4>
+          <span>Fraud Monitoring</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

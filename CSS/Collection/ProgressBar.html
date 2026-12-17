@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Approval Workflow</title>
+
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+<style>
+:root{
+  --primary:#ff7a18;
+  --primary-dark:#e5670f;
+  --muted:#ffe4cc;
+  --step:56px;
+  --active:1;
+}
+
+body{
+  font-family: Inter, system-ui, Arial;
+  background:#fff4ec;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.wrapper{
+  width:min(1100px,96%);
+  background:#fff;
+  padding:30px;
+  border-radius:14px;
+  box-shadow:0 20px 40px rgba(255,122,24,.2);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:30px;
+  color:#ff7a18;
+}
+
+/* Progress Bar */
+.progressbar{
+  position:relative;
+  padding:30px 10px;
+}
+
+.progressbar::before{
+  content:"";
+  position:absolute;
+  left:calc(var(--step)/2);
+  right:calc(var(--step)/2);
+  top:50%;
+  height:10px;
+  background:var(--muted);
+  border-radius:999px;
+  transform:translateY(-50%);
+}
+
+.progressbar::after{
+  content:"";
+  position:absolute;
+  left:calc(var(--step)/2);
+  top:50%;
+  height:10px;
+  width:calc((var(--active) - 1) * 20%);
+  background:linear-gradient(90deg,#ff9f45,#ff7a18);
+  border-radius:999px;
+  transform:translateY(-50%);
+  transition:.5s ease;
+}
+
+.steps{
+  display:flex;
+  justify-content:space-between;
+  list-style:none;
+  padding:0;
+  margin:0;
+  position:relative;
+  z-index:2;
+}
+
+.step{
+  width:var(--step);
+  height:var(--step);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  cursor:pointer;
+}
+
+.circle{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:#fff;
+  border:3px solid transparent;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:.3s;
+}
+
+.circle span{
+  font-size:22px;
+}
+
+/* Labels */
+.label{
+  position:absolute;
+  top:62px;
+  width:150px;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  font-size:13px;
+  color:#6b3a00;
+}
+
+/* States */
+.step[data-state="completed"] .circle{
+  background:linear-gradient(#ff9f45,#ff7a18);
+  color:#fff;
+}
+
+.step[data-state="active"] .circle{
+  border-color:#ff7a18;
+  box-shadow:0 0 0 6px rgba(255,122,24,.15);
+  transform:scale(1.15);
+  color:#ff7a18;
+}
+
+.step[data-state="upcoming"] .circle{
+  color:#bbb;
+}
+
+/* Controls */
+.controls{
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  gap:12px;
+}
+
+.btn{
+  padding:10px 18px;
+  border-radius:20px;
+  border:1px solid #ffd2a8;
+  background:#fff;
+  cursor:pointer;
+}
+
+.btn.primary{
+  background:linear-gradient(#ff9f45,#ff7a18);
+  color:#fff;
+  border:none;
+}
+
+/* Mobile */
+@media(max-width:720px){
+  .label{ display:none; }
+  :root{ --step:48px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper" id="workflow" style="--active:1">
+  <h2>Approval Workflow</h2>
+
+  <div class="progressbar">
+    <ul class="steps">
+
+      <li class="step" data-step="1">
+        <div class="circle"><span class="material-symbols-outlined">edit_document</span></div>
+        <div class="label">Initiator / RRM</div>
+      </li>
+
+      <li class="step" data-step="2">
+        <div class="circle"><span class="material-symbols-outlined">fact_check</span></div>
+        <div class="label">RLM Review</div>
+      </li>
+
+      <li class="step" data-step="3">
+        <div class="circle"><span class="material-symbols-outlined">domain</span></div>
+        <div class="label">ZLM Approval</div>
+      </li>
+
+      <li class="step" data-step="4">
+        <div class="circle"><span class="material-symbols-outlined">gavel</span></div>
+        <div class="label">Central Collection Approver</div>
+      </li>
+
+      <li class="step" data-step="5">
+        <div class="circle"><span class="material-symbols-outlined">groups</span></div>
+        <div class="label">Central Collection Group</div>
+      </li>
+
+      <li class="step" data-step="6">
+        <div class="circle"><span class="material-symbols-outlined">verified</span></div>
+        <div class="label">DFP Final Approval</div>
+      </li>
+
+    </ul>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="prev">Prev</button>
+    <button class="btn primary" id="next">Next</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const box = document.getElementById("workflow");
+  const steps = [...box.querySelectorAll(".step")];
+  let active = 1;
+
+  function render(){
+    box.style.setProperty("--active", active);
+    steps.forEach(s=>{
+      const n = +s.dataset.step;
+      s.dataset.state = n < active ? "completed" : n === active ? "active" : "upcoming";
+    });
+  }
+
+  steps.forEach(s => s.onclick = () => {
+    active = +s.dataset.step;
+    render();
+  });
+
+  document.getElementById("next").onclick = () => {
+    if(active < steps.length) active++;
+    render();
+  };
+
+  document.getElementById("prev").onclick = () => {
+    if(active > 1) active--;
+    render();
+  };
+
+  render();
+})();
+</script>
+
+</body>
+</html>

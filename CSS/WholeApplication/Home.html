@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+    <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="https://via.placeholder.com/40" class="logo" alt="Logo"/>
+        </div>
+
+        <div class="nav-right">
+            <span class="username">Harshal ▼</span>
+
+            <!-- DROPDOWN -->
+            <div class="dropdown">
+                <a href="#">Settings</a>
+                <a href="#">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <a href="#" class="menu-item">Dashboard</a>
+        <a href="#" class="menu-item">Users</a>
+        <a href="#" class="menu-item">Reports</a>
+        <a href="#" class="menu-item">Settings</a>
+    </div>
+
+    <!-- HAMBURGER -->
+    <div class="hamburger" id="hamburger">
+        ☰
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <h1 class="welcome-text">Welcome Back, Harshal</h1>
+        <p class="sub-text">Your dashboard is loading...</p>
+
+        <div class="circle-animation"></div>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

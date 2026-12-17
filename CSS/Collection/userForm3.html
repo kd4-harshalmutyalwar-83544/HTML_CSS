@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loan Details — Autofill Form</title>
+  <link rel="stylesheet" href="userForm3.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Loan Details</h1>
+      <p class="subtitle">Enter Loan Number and click <strong>Search</strong> to autofill.</p>
+    </header>
+
+    <main>
+      <form id="loanForm" class="card" autocomplete="off">
+        <div class="row search-row">
+          <div class="field small">
+            <label for="loanNumber">Loan Number</label>
+            <input id="loanNumber" name="loanNumber" type="text" placeholder="e.g. LN001" />
+          </div>
+          <div class="field small valign-end">
+            <button id="searchBtn" type="button" class="btn accent">Search</button>
+          </div>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="applicantName">Applicant Name</label>
+            <input id="applicantName" name="applicantName" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of Birth</label>
+            <input id="dob" name="dob" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="loanAmount">Loan Amount (₹)</label>
+            <input id="loanAmount" name="loanAmount" type="number" min="0" step="0.01" required />
+          </div>
+
+          <div class="field">
+            <label for="tenure">Tenure (months)</label>
+            <input id="tenure" name="tenure" type="number" min="1" required />
+          </div>
+
+          <div class="field">
+            <label for="interest">Interest Rate (%)</label>
+            <input id="interest" name="interest" type="number" min="0" step="0.01" required />
+          </div>
+
+          <div class="field">
+            <label for="startDate">Start Date</label>
+            <input id="startDate" name="startDate" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" maxlength="10" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+
+          <div class="field">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="2" required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="occupation">Occupation</label>
+            <input id="occupation" name="occupation" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="monthlyIncome">Monthly Income (₹)</label>
+            <input id="monthlyIncome" name="monthlyIncome" type="number" min="0" required />
+          </div>
+
+          <div class="field">
+            <label for="guarantor">Guarantor Name</label>
+            <input id="guarantor" name="guarantor" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="guarantorPhone">Guarantor Phone</label>
+            <input id="guarantorPhone" name="guarantorPhone" type="tel" maxlength="10" required />
+          </div>
+
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+              <option value="">Select</option>
+              <option>Active</option>
+              <option>Closed</option>
+              <option>Default</option>
+              <option>Paused</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="branch">Branch</label>
+            <input id="branch" name="branch" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="accountNo">Account No.</label>
+            <input id="accountNo" name="accountNo" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="emi">EMI (₹)</label>
+            <input id="emi" name="emi" type="number" min="0" step="0.01" required />
+          </div>
+
+          <div class="field">
+            <label for="collateral">Collateral</label>
+            <input id="collateral" name="collateral" type="text" required />
+          </div>
+
+          <div class="field full">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="3"></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="resetBtn" type="button" class="btn subtle">Reset</button>
+          <button id="submitBtn" type="submit" class="btn primary">Submit</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="footer">
+      <small>Test loan numbers: <code>LN001</code>, <code>LN002</code>, <code>LN003</code></small>
+    </footer>
+  </div>
+
+  <script>
+    // ---- sample data: replace or fetch from your API/backend ----
+    const sampleDB = {
+      "LN001": {
+        applicantName: "Rajesh Sharma",
+        dob: "1988-02-15",
+        loanAmount: 500000,
+        tenure: 60,
+        interest: 10.5,
+        startDate: "2023-07-01",
+        phone: "9876543210",
+        email: "rajesh.sh@example.com",
+        address: "12, Nehru Street, Pune",
+        occupation: "Business",
+        monthlyIncome: 50000,
+        guarantor: "Suresh Sharma",
+        guarantorPhone: "9876500011",
+        status: "Active",
+        branch: "Pune Main",
+        accountNo: "123456789012",
+        emi: 10600,
+        collateral: "Apartment",
+        notes: "No overdue"
+      },
+      "LN002": {
+        applicantName: "Sunita Joshi",
+        dob: "1990-11-20",
+        loanAmount: 200000,
+        tenure: 36,
+        interest: 9.5,
+        startDate: "2024-01-15",
+        phone: "9123456780",
+        email: "sunita.j@example.com",
+        address: "45, MG Road, Mumbai",
+        occupation: "Salaried",
+        monthlyIncome: 40000,
+        guarantor: "Anita Joshi",
+        guarantorPhone: "9123456700",
+        status: "Active",
+        branch: "Mumbai West",
+        accountNo: "987654321000",
+        emi: 6350,
+        collateral: "Vehicle",
+        notes: "Salary deduction enabled"
+      },
+      "LN003": {
+        applicantName: "Amit Patil",
+        dob: "1985-05-10",
+        loanAmount: 150000,
+        tenure: 24,
+        interest: 11.0,
+        startDate: "2022-05-01",
+        phone: "9988776655",
+        email: "amit.patil@example.com",
+        address: "22, Kalyani Nagar, Pune",
+        occupation: "Engineer",
+        monthlyIncome: 60000,
+        guarantor: "Ramesh Patil",
+        guarantorPhone: "9988001122",
+        status: "Closed",
+        branch: "Pune Hinjewadi",
+        accountNo: "555666777888",
+        emi: 6990,
+        collateral: "None",
+        notes: "Closed on 2024-06-04"
+      }
+    };
+
+    // ---- utility to set form values ----
+    function fillForm(data) {
+      const map = {
+        applicantName: "applicantName",
+        dob: "dob",
+        loanAmount: "loanAmount",
+        tenure: "tenure",
+        interest: "interest",
+        startDate: "startDate",
+        phone: "phone",
+        email: "email",
+        address: "address",
+        occupation: "occupation",
+        monthlyIncome: "monthlyIncome",
+        guarantor: "guarantor",
+        guarantorPhone: "guarantorPhone",
+        status: "status",
+        branch: "branch",
+        accountNo: "accountNo",
+        emi: "emi",
+        collateral: "collateral",
+        notes: "notes"
+      };
+
+      for (const key in map) {
+        const el = document.getElementById(map[key]);
+        if (!el) continue;
+        // Dates: ensure format yyyy-mm-dd for input[type=date]
+        if (key === "dob" || key === "startDate") {
+          if (data[key]) {
+            // try to coerce to yyyy-mm-dd
+            const d = new Date(data[key]);
+            if (!isNaN(d)) {
+              const iso = d.toISOString().slice(0, 10);
+              el.value = iso;
+            } else {
+              el.value = data[key];
+            }
+          } else {
+            el.value = "";
+          }
+        } else {
+          el.value = data[key] ?? "";
+        }
+
+        // trigger simple highlight to indicate autofill
+        el.classList.add("autofilled");
+        setTimeout(() => el.classList.remove("autofilled"), 900);
+      }
+    }
+
+    function clearFormFields(preserveLoanNumber = true) {
+      const form = document.getElementById("loanForm");
+      const loanInput = document.getElementById("loanNumber");
+      form.reset();
+      if (preserveLoanNumber) loanInput.value = loanInput.value || "";
+    }
+
+    // ---- DOM wiring ----
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      const ln = document.getElementById("loanNumber").value.trim().toUpperCase();
+      const msg = document.getElementById("message");
+      msg.textContent = "";
+      msg.className = "message";
+
+      if (!ln) {
+        msg.textContent = "Please enter a loan number.";
+        msg.classList.add("error");
+        return;
+      }
+
+      // simulate lookup (replace with fetch('/api/loan/'+ln) in real app)
+      const record = sampleDB[ln];
+      if (!record) {
+        msg.textContent = `Loan number "${ln}" not found.`;
+        msg.classList.add("error");
+        // optionally clear fields
+        clearFormFields(true);
+        return;
+      }
+
+      fillForm(record);
+      msg.textContent = `Loaded details for ${ln}.`;
+      msg.classList.add("success");
+    });
+
+    // reset button
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      clearFormFields(false);
+      document.getElementById("message").textContent = "";
+    });
+
+    // sample submit (prevent actual submit)
+    document.getElementById("loanForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      // basic required check
+      if (!document.getElementById("applicantName").value) {
+        alert("Please fill the form completely before submitting.");
+        return;
+      }
+      alert("Form submitted (demo). In real app, send to backend.");
+    });
+
+    // optional: press Enter to trigger search when focus is loanNumber
+    document.getElementById("loanNumber").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("searchBtn").click();
+      }
+    });
+  </script>
+</body>
+</html>

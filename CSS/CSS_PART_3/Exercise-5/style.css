@@ -1,0 +1,65 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+main{
+    background-color: black;
+    color: white;
+}
+
+nav{
+    background-color: pink;
+    height: 83px;
+}
+
+.container{
+    background-color: green;
+    margin: 12px 34px;
+    text-align: center;
+    padding: 55px 23px;
+
+}
+
+.box1{
+    background-color: palevioletred;
+    height: 70vh;
+    width: 45%;
+    display: inline-block;
+    margin: 0 12px;
+}
+
+.box2{
+    background-color: blue;
+    height: 70vh;
+    width: 45%;
+    display: inline-block;
+    margin: 0 12px;
+}
+
+.text-box{
+   padding: 34px;
+   border: 2px solid white;
+   margin: 50px 34vw;
+   font-size: 2em;
+   border-radius: 13px;
+}
+
+footer{
+    height: 100px;
+    background-color: bisque;
+}
+
+header{
+    position: sticky;
+    top: 0;
+}
+
+.orangebox{
+    height: 12px;
+    width: 12px;
+    background: orange;
+    position: fixed;
+    bottom: 12px;
+    right: 23px;
+}

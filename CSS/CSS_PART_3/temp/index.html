@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Management UI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(135deg,#f6d365,#fda085);height:100vh;overflow:hidden}
+.container{display:flex;height:100vh}
+
+.left,.right{padding:20px;overflow-y:auto}
+.left{width:50%;background:#ffffff;border-right:2px solid #eee}
+.right{width:50%;background:#f9fafc}
+
+h2{margin-bottom:15px;color:#333}
+
+.form-card{
+background:#fff;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+input,select{
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+outline:none;
+transition:0.3s;
+}
+
+input:focus,select:focus{
+border-color:#fda085;
+box-shadow:0 0 5px rgba(253,160,133,0.5);
+}
+
+.file-upload{
+border:2px dashed #ccc;
+padding:10px;
+border-radius:10px;
+text-align:center;
+cursor:pointer;
+}
+
+.buttons{
+margin-top:15px;
+display:flex;
+gap:10px;
+}
+
+button{
+flex:1;
+padding:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.save{background:#4CAF50;color:white}
+.reset{background:#ff5252;color:white}
+.add{background:#2196F3;color:white;margin-bottom:15px}
+
+.payment-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.card-title{
+margin-bottom:10px;
+font-weight:bold;
+color:#444;
+}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:#ccc;border-radius:10px}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- LEFT SIDE -->
+<div class="left">
+<h2>Loan Forms</h2>
+<button class="add" onclick="addForm()">+ Add Loan</button>
+<div id="loanContainer"></div>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="right">
+<h2>Payment Details</h2>
+<div class="form-card">
+<div class="payment-grid">
+<input placeholder="EMI Amount">
+<input type="date">
+<input placeholder="Interest Rate">
+<input placeholder="Loan Tenure">
+<input placeholder="Remaining Balance">
+<input placeholder="Penalty">
+<input placeholder="Total Paid">
+<input placeholder="Next Due">
+<input placeholder="Payment Mode">
+<input placeholder="Status">
+<input placeholder="Late Fee">
+<input placeholder="Processing Fee">
+<input placeholder="Insurance">
+<input placeholder="Tax">
+<input placeholder="Discount">
+<input placeholder="Final Amount">
+<input placeholder="Bank Name">
+<input placeholder="Branch">
+<input placeholder="IFSC">
+<input placeholder="Account No">
+</div>
+<div class="buttons">
+<button class="save">Save</button>
+<button class="reset">Reset</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+function createForm(index){
+return `
+<div class="form-card">
+<div class="card-title">Loan #${index+1}</div>
+<div class="grid">
+<input placeholder="Applicant Name">
+<input placeholder="Loan Amount">
+<input type="date">
+<input placeholder="Loan Type">
+<input placeholder="Interest">
+<input placeholder="Tenure">
+<input placeholder="Bank">
+<input placeholder="Branch">
+<input placeholder="IFSC">
+<input placeholder="Account">
+<input placeholder="PAN">
+<input placeholder="Aadhar">
+<input placeholder="Email">
+<input placeholder="Phone">
+<input placeholder="Address">
+<input placeholder="City">
+<input placeholder="State">
+<input placeholder="Zip">
+<input placeholder="Employer">
+<input placeholder="Salary">
+<input placeholder="Credit Score">
+<input placeholder="Guarantor">
+<input placeholder="Collateral">
+<input placeholder="Notes">
+<div class="file-upload">Upload Document<input type="file" hidden></div>
+</div>
+<div class="buttons">
+<button class="save">Save</button>
+<button class="reset">Reset</button>
+</div>
+</div>`
+}
+
+function addForm(){
+const container=document.getElementById('loanContainer')
+const count=container.children.length
+container.insertAdjacentHTML('beforeend',createForm(count))
+}
+
+// initial form
+addForm()
+</script>
+
+</body>
+</html>

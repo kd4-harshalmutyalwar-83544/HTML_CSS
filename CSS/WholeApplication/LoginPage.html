@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stylish Login Page</title>
+  <link rel="stylesheet" href="LoginPage.css" />
+</head>
+
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <h2>Welcome Back</h2>
+
+      <form id="loginForm">
+        <!-- Username -->
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="username" placeholder="Enter username" required />
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Enter password" required />
+          <span id="capsWarning" class="caps">CapsLock is ON</span>
+        </div>
+
+        <!-- CAPTCHA -->
+        <div class="captcha-section">
+          <span id="captchaText"></span>
+          <button type="button" id="refreshCaptcha">↻</button>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="captchaInput" placeholder="Enter captcha" required />
+        </div>
+
+        <!-- Login Button -->
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Selectors</title>
+    <style>
+        /* element selector */
+        /* div{
+            background-color: red;
+        } */
+
+
+        /* class selector */
+
+        .red{
+            background-color: red;
+        }
+
+        /* id selector */
+
+        #green{
+            background-color: green;
+        }
+
+        /* child selector: it is only work if you have a direct child */
+        div > p {
+            color: blue;
+            background-color: brown;
+        }
+
+        /* desendent selector: it means p is indide div in any other then also work */
+        div p {
+            color: blue;
+            background-color: brown;
+        }
+
+        /* Universal selector: it is for all element */
+        *{
+            margin: 0;
+            padding : 0;
+        }
+
+        /* pseudo selector */
+        /* to show link color visited */
+        a:visited{
+           color: yellow;
+        }
+
+        /* to show link color without visited */
+        a:link  {
+            color: green;
+        }
+
+        a:active{
+            background-color: red;
+        }
+
+        /* when you go to that site its color will be changed */
+        a:hover{
+            background-color: yellow;
+        }
+
+        p:first-child{
+            background-color: aqua;
+        }
+    </style>
+</head>
+<body>
+    <main class="one">
+        <p>I am first</p>
+        <p>I am second</p>
+    </main>
+    <div class = "red">
+        I am a div
+
+        <p>I am Para inside div</p>
+    </div>
+
+    <div id="green">
+        I am another div
+    </div>
+    <a href="https://www.google.com">Go to google</a>
+</body>
+</html>

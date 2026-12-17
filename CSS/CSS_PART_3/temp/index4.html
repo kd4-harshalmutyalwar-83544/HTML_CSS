@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bank Login</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+      linear-gradient(135deg,#fef3eb,#fff7f2);
+      padding:20px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* background circles */
+
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(70px);
+      opacity:0.25;
+      z-index:0;
+    }
+
+    .circle1{
+      width:300px;
+      height:300px;
+      background:#f57c00;
+      top:-100px;
+      left:-100px;
+    }
+
+    .circle2{
+      width:280px;
+      height:280px;
+      background:#8b1e3f;
+      bottom:-100px;
+      right:-100px;
+    }
+
+    /* container */
+
+    .container{
+      width:100%;
+      max-width:1120px;
+      min-height:650px;
+      display:flex;
+      border-radius:28px;
+      overflow:hidden;
+      background:white;
+      box-shadow:
+      0 20px 50px rgba(0,0,0,0.12);
+      position:relative;
+      z-index:10;
+    }
+
+    /* LEFT SIDE */
+
+    .left{
+      flex:1;
+      padding:60px;
+      background:
+      linear-gradient(135deg,#f57c00,#c62828);
+      color:white;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      position:relative;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .logo-box{
+      width:65px;
+      height:65px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.15);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:28px;
+      backdrop-filter:blur(10px);
+    }
+
+    .logo h2{
+      font-size:28px;
+      font-weight:700;
+    }
+
+    .hero{
+      margin-top:40px;
+    }
+
+    .hero h1{
+      font-size:52px;
+      line-height:1.2;
+      margin-bottom:22px;
+      font-weight:700;
+    }
+
+    .hero p{
+      font-size:15px;
+      line-height:1.9;
+      color:rgba(255,255,255,0.9);
+      max-width:500px;
+    }
+
+    /* security cards */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+      margin-top:45px;
+    }
+
+    .card{
+      padding:20px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter:blur(10px);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-4px);
+      background:rgba(255,255,255,0.18);
+    }
+
+    .card h4{
+      margin-top:10px;
+      font-size:15px;
+    }
+
+    .card p{
+      font-size:12px;
+      margin-top:8px;
+      line-height:1.7;
+      color:rgba(255,255,255,0.82);
+    }
+
+    /* bank card */
+
+    .bank-card{
+      width:380px;
+      padding:25px;
+      border-radius:25px;
+      background:
+      linear-gradient(135deg,
+      rgba(255,255,255,0.25),
+      rgba(255,255,255,0.08));
+      border:1px solid rgba(255,255,255,0.2);
+      backdrop-filter:blur(12px);
+      margin-top:50px;
+    }
+
+    .chip{
+      width:58px;
+      height:42px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#ffd54f,#ff7043);
+      margin-bottom:30px;
+    }
+
+    .card-number{
+      font-size:22px;
+      letter-spacing:3px;
+      margin-bottom:28px;
+    }
+
+    .card-details{
+      display:flex;
+      justify-content:space-between;
+      font-size:13px;
+    }
+
+    /* RIGHT SIDE */
+
+    .right{
+      width:450px;
+      padding:50px 45px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      background:white;
+    }
+
+    .top-options{
+      display:flex;
+      justify-content:flex-end;
+      gap:12px;
+      margin-bottom:30px;
+    }
+
+    .option{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      background:#f5f5f5;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .option:hover{
+      background:#f57c00;
+      color:white;
+    }
+
+    .title h2{
+      font-size:36px;
+      color:#222;
+      margin-bottom:12px;
+    }
+
+    .title p{
+      font-size:14px;
+      color:#777;
+      line-height:1.8;
+      margin-bottom:35px;
+    }
+
+    /* inputs */
+
+    .input-group{
+      margin-bottom:22px;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:8px;
+      font-size:14px;
+      font-weight:600;
+      color:#444;
+    }
+
+    .input-box{
+      position:relative;
+    }
+
+    .input-box input{
+      width:100%;
+      height:60px;
+      border:none;
+      outline:none;
+      border-radius:16px;
+      background:#f7f7f7;
+      padding:0 18px;
+      font-size:15px;
+      border:2px solid transparent;
+      transition:0.3s;
+    }
+
+    .input-box input:focus{
+      background:white;
+      border-color:#f57c00;
+      box-shadow:0 0 0 5px rgba(245,124,0,0.1);
+    }
+
+    .input-icon{
+      position:absolute;
+      right:18px;
+      top:50%;
+      transform:translateY(-50%);
+      color:#888;
+    }
+
+    /* options */
+
+    .form-options{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:28px;
+    }
+
+    .remember{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:14px;
+      color:#555;
+    }
+
+    .forgot{
+      text-decoration:none;
+      color:#c62828;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    /* button */
+
+    .login-btn{
+      width:100%;
+      height:60px;
+      border:none;
+      border-radius:18px;
+      background:
+      linear-gradient(to right,#f57c00,#c62828);
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 15px 30px rgba(198,40,40,0.2);
+    }
+
+    .login-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 18px 35px rgba(198,40,40,0.3);
+    }
+
+    /* biometric */
+
+    .biometric{
+      display:flex;
+      gap:15px;
+      margin-top:28px;
+    }
+
+    .bio-card{
+      flex:1;
+      padding:18px;
+      border-radius:18px;
+      background:#fafafa;
+      text-align:center;
+      border:1px solid #eee;
+      transition:0.3s;
+    }
+
+    .bio-card:hover{
+      transform:translateY(-4px);
+      background:#fff4ec;
+    }
+
+    .bio-card h5{
+      margin-top:8px;
+      font-size:14px;
+      color:#222;
+    }
+
+    .bio-card p{
+      font-size:11px;
+      color:#777;
+      margin-top:5px;
+    }
+
+    /* alert */
+
+    .alert{
+      margin-top:25px;
+      padding:18px;
+      border-radius:18px;
+      background:#fff5e9;
+      border:1px solid #ffd7a8;
+      display:flex;
+      gap:12px;
+    }
+
+    .alert h4{
+      font-size:14px;
+      color:#9a3412;
+      margin-bottom:5px;
+    }
+
+    .alert p{
+      font-size:12px;
+      line-height:1.6;
+      color:#9a3412;
+    }
+
+    /* footer */
+
+    .footer{
+      margin-top:30px;
+      text-align:center;
+      font-size:12px;
+      color:#999;
+      line-height:1.7;
+    }
+
+    /* responsive */
+
+    @media(max-width:1050px){
+
+      .container{
+        flex-direction:column;
+      }
+
+      .right{
+        width:100%;
+      }
+
+      .bank-card{
+        width:100%;
+        max-width:380px;
+      }
+    }
+
+    @media(max-width:700px){
+
+      .left{
+        padding:35px;
+      }
+
+      .hero h1{
+        font-size:38px;
+      }
+
+      .cards{
+        grid-template-columns:1fr;
+      }
+
+      .right{
+        padding:35px 22px;
+      }
+
+      .title h2{
+        font-size:30px;
+      }
+
+      .biometric{
+        flex-direction:column;
+      }
+
+      .form-options{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+
+<div class="container">
+
+  <!-- LEFT -->
+
+  <div class="left">
+
+    <div>
+
+      <div class="logo">
+
+        <div class="logo-box">🏦</div>
+
+        <h2>TrustBank</h2>
+
+      </div>
+
+      <div class="hero">
+
+        <h1>Secure Banking Made Simple</h1>
+
+        <p>
+          Professional enterprise banking platform with secure authentication,
+          smart protection systems, and modern digital banking experience.
+        </p>
+
+      </div>
+
+      <div class="cards">
+
+        <div class="card">
+          <div style="font-size:28px;">🔐</div>
+          <h4>Secure Access</h4>
+          <p>Advanced encrypted login protection.</p>
+        </div>
+
+        <div class="card">
+          <div style="font-size:28px;">⚡</div>
+          <h4>Fast Banking</h4>
+          <p>Quick and responsive banking services.</p>
+        </div>
+
+        <div class="card">
+          <div style="font-size:28px;">📱</div>
+          <h4>Mobile Ready</h4>
+          <p>Perfect responsive design for every device.</p>
+        </div>
+
+        <div class="card">
+          <div style="font-size:28px;">🛡</div>
+          <h4>Fraud Monitoring</h4>
+          <p>24/7 intelligent security protection system.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- card -->
+
+    <div class="bank-card">
+
+      <div class="chip"></div>
+
+      <div class="card-number">
+        4587 9874 4589 7642
+      </div>
+
+      <div class="card-details">
+
+        <div>
+          <small>CARD HOLDER</small>
+          <h4>HARSHAL</h4>
+        </div>
+
+        <div>
+          <small>VALID THRU</small>
+          <h4>08/30</h4>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+
+  <div class="right">
+
+    <div class="top-options">
+
+      <div class="option">🌙</div>
+      <div class="option">🌐</div>
+
+    </div>
+
+    <div class="title">
+
+      <h2>Welcome Back</h2>
+
+      <p>
+        Login securely to access your banking dashboard and services.
+      </p>
+
+    </div>
+
+    <!-- form -->
+
+    <div class="input-group">
+
+      <label>Customer ID / Email</label>
+
+      <div class="input-box">
+
+        <input type="text" placeholder="Enter customer ID">
+
+        <span class="input-icon">👤</span>
+
+      </div>
+
+    </div>
+
+    <div class="input-group">
+
+      <label>Password</label>
+
+      <div class="input-box">
+
+        <input type="password" placeholder="Enter password">
+
+        <span class="input-icon">👁</span>
+
+      </div>
+
+    </div>
+
+    <div class="form-options">
+
+      <div class="remember">
+        <input type="checkbox">
+        <span>Remember Device</span>
+      </div>
+
+      <a href="#" class="forgot">
+        Forgot Password?
+      </a>
+
+    </div>
+
+    <button class="login-btn">
+      Secure Login
+    </button>
+
+    <!-- biometric -->
+
+    <div class="biometric">
+
+      <div class="bio-card">
+
+        <div style="font-size:28px;">🧬</div>
+
+        <h5>Fingerprint</h5>
+
+        <p>Biometric Access</p>
+
+      </div>
+
+      <div class="bio-card">
+
+        <div style="font-size:28px;">👁</div>
+
+        <h5>Face ID</h5>
+
+        <p>AI Verification</p>
+
+      </div>
+
+      <div class="bio-card">
+
+        <div style="font-size:28px;">📲</div>
+
+        <h5>OTP Verify</h5>
+
+        <p>2-Step Security</p>
+
+      </div>
+
+    </div>
+
+    <!-- alert -->
+
+    <div class="alert">
+
+      <div style="font-size:22px;">⚠</div>
+
+      <div>
+
+        <h4>Secure Session Active</h4>
+
+        <p>
+          Your activity is protected with enterprise-level monitoring and encryption.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- footer -->
+
+    <div class="footer">
+
+      © 2026 TrustBank Enterprise Platform <br>
+      Secure • Reliable • Professional
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

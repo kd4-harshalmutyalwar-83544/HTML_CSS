@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beautiful Home Page</title>
+    <link rel="stylesheet" href="home2.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="https://via.placeholder.com/40" class="logo" />
+            <span class="brand">MyApp</span>
+        </div>
+
+        <!-- Center Title -->
+        <div class="nav-title">Dashboard</div>
+
+        <div class="nav-right">
+            <i class="fa-solid fa-moon dark-toggle" id="darkToggle"></i>
+
+            <div class="profile-area">
+                <img src="https://via.placeholder.com/35" class="profile-img" />
+                <span class="username">Harshal ▼</span>
+
+                <!-- DROPDOWN MENU -->
+                <div class="dropdown">
+                    <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HAMBURGER -->
+    <div class="hamburger" id="hamburger">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <a href="#" class="menu-item"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="#" class="menu-item"><i class="fa-solid fa-users"></i> Users</a>
+        <a href="#" class="menu-item"><i class="fa-solid fa-file"></i> Reports</a>
+        <a href="#" class="menu-item"><i class="fa-solid fa-gear"></i> Settings</a>
+    </aside>
+
+    <!-- BEAUTIFUL ANIMATED BACKGROUND -->
+    <div class="animated-bg"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <h1 class="welcome-text">Welcome Back, Harshal 👋</h1>
+        <p class="sub-text">Have a great day! Your dashboard looks amazing.</p>
+
+        <!-- DASHBOARD CARDS -->
+        <div class="card-container">
+            <div class="card">
+                <i class="fa-solid fa-users"></i>
+                <h3>1,250</h3>
+                <p>Total Users</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-file"></i>
+                <h3>320</h3>
+                <p>Reports</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-clock"></i>
+                <h3>24</h3>
+                <p>Pending Tasks</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="home2.js"></script>
+
+</body>
+</html>

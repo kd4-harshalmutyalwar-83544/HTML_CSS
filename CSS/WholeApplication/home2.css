@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #eef3ff;
+    transition: background 0.3s ease;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 65px;
+    background: linear-gradient(135deg, #4a90e2, #8a5ff5);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 20;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 45px;
+    border-radius: 50%;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.nav-title {
+    font-size: 18px;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.dark-toggle {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* PROFILE AREA */
+.profile-area {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+.username {
+    font-weight: 500;
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: absolute;
+    top: 48px;
+    right: 0;
+    background: #fff;
+    border-radius: 10px;
+    width: 150px;
+    display: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.dropdown a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    color: #444;
+    font-size: 15px;
+}
+
+.dropdown a:hover {
+    background: #f2f2f2;
+}
+
+/* HAMBURGER */
+.hamburger {
+    position: fixed;
+    top: 75px;
+    left: 20px;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    width: 220px;
+    height: 100%;
+    background: #ffffffdd;
+    backdrop-filter: blur(7px);
+    padding-top: 80px;
+    transition: 0.4s;
+    box-shadow: 4px 0 12px rgba(0,0,0,0.25);
+    z-index: 15;
+}
+
+.menu-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 20px;
+    font-size: 16px;
+    text-decoration: none;
+    color: #333;
+    border-radius: 8px;
+    margin: 12px 0;
+    transition: 0.3s;
+}
+
+.menu-item:hover {
+    background: #4a90e2;
+    color: white;
+    transform: translateX(8px);
+}
+
+/* Animated Background Waves */
+.animated-bg {
+    position: absolute;
+    top: 120px;
+    left: 0;
+    width: 100%;
+    height: 350px;
+    background: linear-gradient(135deg,#a7d8ff,#c6b7ff);
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+    animation: wave 6s infinite ease-in-out;
+    z-index: 0;
+}
+
+@keyframes wave {
+    0% {transform: scaleX(1);}
+    50% {transform: scaleX(1.1);}
+    100% {transform: scaleX(1);}
+}
+
+/* MAIN CONTENT */
+.main-content {
+    position: relative;
+    padding-top: 160px;
+    z-index: 2;
+    text-align: center;
+}
+
+.welcome-text {
+    font-size: 38px;
+    font-weight: 600;
+    animation: fadeIn 1.5s ease;
+}
+
+.sub-text {
+    font-size: 18px;
+    margin-top: 10px;
+    color: #444;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* DASHBOARD CARDS */
+.card-container {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 220px;
+    height: 150px;
+    background: white;
+    border-radius: 20px;
+    text-align: center;
+    padding: 25px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: linear-gradient(135deg, #4a90e2, #8a5ff5);
+    color: white;
+}
+
+.card i {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+/* DARK MODE */
+.dark {
+    background: #1f1f1f;
+}
+
+.dark .navbar {
+    background: #222;
+}
+
+.dark .dropdown {
+    background: #333;
+}
+
+.dark .dropdown a {
+    color: #ddd;
+}
+
+.dark .main-content h1,
+.dark .main-content p {
+    color: #eee;
+}
+
+.dark .card {
+    background: #333;
+    color: #fff;
+}
+
+.dark .card:hover {
+    background: linear-gradient(135deg,#ffaf87,#ff7a7a);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .welcome-text { font-size: 28px; }
+    .nav-title { display: none; }
+}

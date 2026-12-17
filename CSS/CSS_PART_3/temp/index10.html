@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Report Dashboard</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f3f4f8;
+      overflow:hidden;
+    }
+
+    .dashboard{
+      display:flex;
+      height:100vh;
+      width:100%;
+    }
+
+    /* ================= SIDEBAR ================= */
+
+    .sidebar{
+      width:110px;
+      background:#17174d;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding-top:18px;
+      flex-shrink:0;
+      position:relative;
+    }
+
+    .logo{
+      width:100%;
+      display:flex;
+      justify-content:center;
+      margin-bottom:25px;
+    }
+
+    .logo-box{
+      background:white;
+      color:#17174d;
+      padding:8px 14px;
+      border-radius:10px;
+      font-weight:700;
+      font-size:18px;
+    }
+
+    .logo-box span{
+      background:#17174d;
+      color:white;
+      padding:2px 8px;
+      border-radius:6px;
+      margin-left:5px;
+      font-size:14px;
+    }
+
+    .menu{
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:10px;
+    }
+
+    .menu-item{
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      text-decoration:none;
+      padding:16px 0;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .menu-item i{
+      font-size:20px;
+      margin-bottom:8px;
+    }
+
+    .menu-item span{
+      font-size:13px;
+      font-weight:500;
+    }
+
+    .menu-item.active{
+      background:#c8c7ff;
+      color:#17174d;
+    }
+
+    .menu-item.active::before{
+      content:'';
+      position:absolute;
+      left:0;
+      top:0;
+      width:5px;
+      height:100%;
+      background:#17174d;
+    }
+
+    .menu-item:hover{
+      background:#26266d;
+    }
+
+    /* ================= MAIN ================= */
+
+    .main{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+    }
+
+    /* ================= HEADER ================= */
+
+    .header{
+      height:85px;
+      background:white;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 30px;
+      border-bottom:1px solid #e8e8e8;
+      flex-shrink:0;
+    }
+
+    .search-box{
+      width:460px;
+      height:48px;
+      background:#f7f7f7;
+      border:1px solid #e6e6e6;
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      padding:0 18px;
+      gap:12px;
+    }
+
+    .search-box i{
+      color:#777;
+      font-size:15px;
+    }
+
+    .search-box input{
+      border:none;
+      outline:none;
+      background:transparent;
+      width:100%;
+      font-size:15px;
+      color:#444;
+    }
+
+    .top-icons{
+      display:flex;
+      align-items:center;
+      gap:25px;
+    }
+
+    .top-icons i{
+      font-size:18px;
+      color:#1b1b45;
+      cursor:pointer;
+    }
+
+    .admin{
+      font-weight:500;
+      color:#555;
+      margin-right:10px;
+    }
+
+    .profile{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      overflow:hidden;
+    }
+
+    .profile img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* ================= CONTENT ================= */
+
+    .content{
+      flex:1;
+      overflow-y:auto;
+      padding:30px;
+    }
+
+    .content::-webkit-scrollbar{
+      width:8px;
+    }
+
+    .content::-webkit-scrollbar-thumb{
+      background:#c8c7ff;
+      border-radius:20px;
+    }
+
+    .title{
+      font-size:42px;
+      font-weight:600;
+      color:#17174d;
+      margin-bottom:5px;
+    }
+
+    .subtitle{
+      color:#7d7d7d;
+      margin-bottom:28px;
+    }
+
+    /* ================= TOP FOLDERS ================= */
+
+    .top-folder-wrapper{
+      overflow-x:auto;
+      padding-bottom:10px;
+    }
+
+    .top-folder-wrapper::-webkit-scrollbar{
+      height:8px;
+    }
+
+    .top-folder-wrapper::-webkit-scrollbar-thumb{
+      background:#b8b7ff;
+      border-radius:20px;
+    }
+
+    .top-folders{
+      display:flex;
+      gap:28px;
+      width:max-content;
+      min-width:100%;
+    }
+
+    .folder-card{
+      min-width:300px;
+      height:190px;
+      border-radius:16px;
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+      flex-shrink:0;
+      color:white;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .folder-card::before{
+      content:'';
+      position:absolute;
+      width:250px;
+      height:250px;
+      border-radius:50%;
+      top:-140px;
+      left:-50px;
+      background:rgba(255,255,255,0.12);
+    }
+
+    .folder-card::after{
+      content:'';
+      position:absolute;
+      width:200px;
+      height:200px;
+      border-radius:50%;
+      bottom:-130px;
+      right:-50px;
+      background:rgba(255,255,255,0.08);
+    }
+
+    .purple{
+      background:#8b88f7;
+    }
+
+    .yellow{
+      background:#f4c34e;
+    }
+
+    .blue{
+      background:#56a0ea;
+    }
+
+    .pink{
+      background:#d68cf2;
+    }
+
+    .folder-icon{
+      width:100px;
+      height:100px;
+      background:white;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:auto;
+      position:relative;
+      z-index:2;
+    }
+
+    .folder-icon i{
+      font-size:40px;
+      color:inherit;
+    }
+
+    .folder-bottom{
+      position:absolute;
+      left:28px;
+      right:28px;
+      bottom:22px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      z-index:2;
+    }
+
+    .folder-name{
+      font-size:28px;
+      font-weight:600;
+    }
+
+    .folder-count{
+      font-size:26px;
+      font-weight:500;
+    }
+
+    /* ================= REPORT GRID ================= */
+
+    .report-grid{
+      margin-top:38px;
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:30px;
+    }
+
+    .report-card{
+      background:white;
+      border-radius:14px;
+      padding:35px 20px;
+      text-align:center;
+      box-shadow:0 3px 12px rgba(0,0,0,0.06);
+      transition:0.3s;
+      cursor:pointer;
+    }
+
+    .report-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .report-icon{
+      width:105px;
+      height:105px;
+      border-radius:50%;
+      background:#8f8cf8;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:25px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .report-icon::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:linear-gradient(
+        to bottom right,
+        rgba(255,255,255,0.12),
+        transparent
+      );
+    }
+
+    .report-icon i{
+      color:white;
+      font-size:36px;
+      z-index:2;
+    }
+
+    .report-name{
+      font-size:22px;
+      font-weight:600;
+      color:#1c1c3b;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:1100px){
+
+      .header{
+        padding:0 18px;
+      }
+
+      .search-box{
+        width:300px;
+      }
+
+      .folder-card{
+        min-width:260px;
+      }
+
+      .title{
+        font-size:34px;
+      }
+    }
+
+    @media(max-width:768px){
+
+      .sidebar{
+        width:85px;
+      }
+
+      .menu-item span{
+        display:none;
+      }
+
+      .header{
+        gap:15px;
+      }
+
+      .search-box{
+        width:100%;
+      }
+
+      .admin{
+        display:none;
+      }
+
+      .top-icons{
+        gap:16px;
+      }
+
+      .folder-card{
+        min-width:240px;
+        height:170px;
+      }
+
+      .folder-name{
+        font-size:22px;
+      }
+
+      .folder-count{
+        font-size:20px;
+      }
+
+      .report-grid{
+        grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+      }
+    }
+
+    @media(max-width:600px){
+
+      .header{
+        flex-direction:column;
+        align-items:flex-start;
+        height:auto;
+        padding:18px;
+      }
+
+      .top-icons{
+        width:100%;
+        justify-content:flex-end;
+      }
+
+      .content{
+        padding:20px;
+      }
+
+      .title{
+        font-size:28px;
+      }
+
+      .report-grid{
+        gap:18px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div class="logo-box">
+        HR <span>Acme</span>
+      </div>
+    </div>
+
+    <div class="menu">
+
+      <a href="#" class="menu-item active">
+        <i class="fa-solid fa-table-cells-large"></i>
+        <span>Services</span>
+      </a>
+
+      <a href="#" class="menu-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+
+      <a href="#" class="menu-item">
+        <i class="fa-regular fa-calendar"></i>
+        <span>Calendar</span>
+      </a>
+
+      <a href="#" class="menu-item">
+        <i class="fa-regular fa-file-lines"></i>
+        <span>Files</span>
+      </a>
+
+      <a href="#" class="menu-item">
+        <i class="fa-solid fa-building"></i>
+        <span>Companies</span>
+      </a>
+
+      <a href="#" class="menu-item">
+        <i class="fa-solid fa-list-check"></i>
+        <span>Tasks</span>
+      </a>
+
+      <a href="#" class="menu-item">
+        <i class="fa-regular fa-circle-question"></i>
+        <span>FAQs</span>
+      </a>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+
+  <div class="main">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search"/>
+      </div>
+
+      <div class="top-icons">
+
+        <div class="admin">Admin Panel</div>
+
+        <i class="fa-solid fa-gear"></i>
+        <i class="fa-solid fa-share-nodes"></i>
+        <i class="fa-solid fa-circle-plus"></i>
+        <i class="fa-regular fa-message"></i>
+        <i class="fa-regular fa-bell"></i>
+
+        <div class="profile">
+          <img src="https://i.pravatar.cc/100?img=5">
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+      <div class="title">Services</div>
+      <div class="subtitle">Lorem ipsum dolor sit amet</div>
+
+      <!-- TOP FOLDERS -->
+
+      <div class="top-folder-wrapper">
+
+        <div class="top-folders">
+
+          <div class="folder-card purple">
+            <div class="folder-icon">
+              <i class="fa-solid fa-house" style="color:#8b88f7;"></i>
+            </div>
+
+            <div class="folder-bottom">
+              <div class="folder-name">Home</div>
+              <div class="folder-count">14</div>
+            </div>
+          </div>
+
+          <div class="folder-card yellow">
+            <div class="folder-icon">
+              <i class="fa-regular fa-calendar" style="color:#f4c34e;"></i>
+            </div>
+
+            <div class="folder-bottom">
+              <div class="folder-name">Calendar</div>
+              <div class="folder-count">5</div>
+            </div>
+          </div>
+
+          <div class="folder-card blue">
+            <div class="folder-icon">
+              <i class="fa-regular fa-file-lines" style="color:#56a0ea;"></i>
+            </div>
+
+            <div class="folder-bottom">
+              <div class="folder-name">Files</div>
+              <div class="folder-count">21</div>
+            </div>
+          </div>
+
+          <div class="folder-card pink">
+            <div class="folder-icon">
+              <i class="fa-solid fa-store" style="color:#d68cf2;"></i>
+            </div>
+
+            <div class="folder-bottom">
+              <div class="folder-name">Companies</div>
+              <div class="folder-count">17</div>
+            </div>
+          </div>
+          <div class="folder-card pink">
+            <div class="folder-icon">
+              <i class="fa-solid fa-store" style="color:#d68cf2;"></i>
+            </div>
+
+            <div class="folder-bottom">
+              <div class="folder-name">Companies</div>
+              <div class="folder-count">17</div>
+            </div>
+          </div>
+          <div class="folder-card pink">
+            <div class="folder-icon">
+              <i class="fa-solid fa-store" style="color:#d68cf2;"></i>
+            </div>
+
+            <div class="folder-bottom">
+              <div class="folder-name">Companies</div>
+              <div class="folder-count">17</div>
+            </div>
+          </div>
+          <div class="folder-card pink">
+            <div class="folder-icon">
+              <i class="fa-solid fa-store" style="color:#d68cf2;"></i>
+            </div>
+
+            <div class="folder-bottom">
+              <div class="folder-name">Companies</div>
+              <div class="folder-count">17</div>
+            </div>
+          </div>
+
+          <!-- ADD MORE = HORIZONTAL SCROLL -->
+
+        </div>
+
+      </div>
+
+      <!-- REPORT GRID -->
+
+      <div class="report-grid">
+
+        <div class="report-card">
+          <div class="report-icon">
+            <i class="fa-regular fa-file-lines"></i>
+          </div>
+          <div class="report-name">Tasks</div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-icon">
+            <i class="fa-regular fa-circle-question"></i>
+          </div>
+          <div class="report-name">FAQs</div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-icon">
+            <i class="fa-solid fa-cake-candles"></i>
+          </div>
+          <div class="report-name">Birthdays</div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-icon">
+            <i class="fa-regular fa-star"></i>
+          </div>
+          <div class="report-name">Favorites</div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-icon">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div class="report-name">Company Parties</div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-icon">
+            <i class="fa-regular fa-bookmark"></i>
+          </div>
+          <div class="report-name">Schedule</div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-icon">
+            <i class="fa-regular fa-flag"></i>
+          </div>
+          <div class="report-name">Goals</div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-icon">
+            <i class="fa-regular fa-rectangle-list"></i>
+          </div>
+          <div class="report-name">Timelogs</div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-icon">
+            <i class="fa-regular fa-folder-open"></i>
+          </div>
+          <div class="report-name">Folders</div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-icon">
+            <i class="fa-solid fa-id-badge"></i>
+          </div>
+          <div class="report-name">Employees</div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-icon">
+            <i class="fa-regular fa-bell"></i>
+          </div>
+          <div class="report-name">Notifications</div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-icon">
+            <i class="fa-regular fa-calendar-days"></i>
+          </div>
+          <div class="report-name">News</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+:root{
+    --color: blue;
+    --seccolor: rgb(152, 152, 217);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.nav{
+    background: var(--color);
+}
+
+.container{
+    background-color: var(--seccolor);
+}
+
+ul{
+    display: flex;
+}
+
+ul li:first-child{
+    --color: rgb(255, 153, 0);
+    background-color: var(--color, blue);
+}
+
+ul li{
+    list-style: none;
+    padding: 34px;
+    border: 2px solid var(--color);
+}

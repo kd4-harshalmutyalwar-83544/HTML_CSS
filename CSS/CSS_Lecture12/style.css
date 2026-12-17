@@ -1,0 +1,60 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    width: 100%;
+    height: 100%;
+}
+
+.container{
+    background-color: antiquewhite;
+    padding: 5rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.item{
+    padding: 2rem;
+    height: 150px;
+    width: 150px;
+    background-color: rgb(85, 85, 214);
+    border: 2px solid black;
+}
+
+#RotateX:hover{
+    transform: rotateX(45deg);
+}
+
+#RotateY:hover{
+    transform: rotateY(45deg);
+}
+
+#RotateZ:hover{
+    transform: rotateZ(45deg);
+}
+
+#TranslateX:hover{
+    transform: translateX(100px);
+}
+
+#TranslateY:hover{
+    transform: translateY(100px);
+}
+
+#TranslateZ:hover{
+    transform:perspective(300px) translateZ(100px);
+}
+
+#ScaleX:hover{
+    transform: scaleX(1.5);
+}
+#ScaleY:hover{
+    transform: scaleY(1.5);
+}
+#ScaleZ:hover{
+    transform:perspective(300px) rotateY(30deg);
+}

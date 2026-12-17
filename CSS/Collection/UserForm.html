@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Application Page</title>
+  <link rel="stylesheet" href="userForm.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Loan Application Form (User Filled - 45 Fields)</h2>
+    <div class="form-section" id="form1">
+      <form id="loanForm1">
+        <div class="grid">
+          <div><label>Full Name *</label><input type="text" required /></div>
+          <div><label>Email *</label><input type="email" required /></div>
+          <div><label>Phone *</label><input type="text" required /></div>
+          <div><label>Loan Type *</label><select required><option value="">Select</option><option>Home Loan</option><option>Car Loan</option><option>Business Loan</option></select></div>
+
+          <div class="full-width"><label>Full Address *</label><textarea required></textarea></div>
+
+          <!-- 40 More Fields (Different sizes, inputs, dropdowns, radios) -->
+          <div><label>State *</label><input type="text" required /></div>
+          <div><label>City *</label><input type="text" required /></div>
+          <div><label>Pincode *</label><input type="text" required /></div>
+          <div><label>Date of Birth *</label><input type="date" required /></div>
+          <div><label>Gender *</label><select required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div><label>Marital Status *</label><select required><option value="">Select</option><option>Single</option><option>Married</option></select></div>
+          <div><label>Occupation *</label><input type="text" required /></div>
+          <div><label>Monthly Income *</label><input type="number" required /></div>
+          <div><label>Loan Amount Needed *</label><input type="number" required /></div>
+          <div><label>Loan Duration (Years) *</label><input type="number" required /></div>
+          <div><label>Education Level *</label><select required><option value="">Select</option><option>Graduate</option><option>Post Graduate</option><option>Other</option></select></div>
+          <div><label>Nationality *</label><input type="text" required /></div>
+          <div><label>Employer Name *</label><input type="text" required /></div>
+          <div><label>Employer Contact *</label><input type="text" required /></div>
+          <div><label>Office Address *</label><textarea required></textarea></div>
+
+          <div class="full-width"><label>Annual Expenses *</label><input type="number" required /></div>
+
+          <div><label>Existing Loan?</label><select required><option>No</option><option>Yes</option></select></div>
+          <div><label>If Yes, Loan Amount</label><input type="number" /></div>
+
+          <div class="full-width">
+            <label>Upload ID Proof *</label>
+            <div class="file-upload">Click to Upload</div>
+          </div>
+
+          <div class="full-width">
+            <label>Upload Income Proof *</label>
+            <div class="file-upload">Click to Upload</div>
+          </div>
+
+          <div class="full-width">
+            <label>Upload Photo *</label>
+            <div class="file-upload">Click to Upload</div>
+          </div>
+
+          <div class="full-width consent-box">
+            <label><input type="checkbox" required /> I agree that all information is correct *</label>
+          </div>
+        </div>
+      </form>
+      <button class="submit-btn" id="submit1">Submit Form 1</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>Auto-Filled Form (20 Fields)</h2>
+    <div class="form-section">
+      <form id="loanForm2">
+        <div class="grid">
+          <div><label>Full Name</label><input type="text" /></div>
+          <div><label>Email</label><input type="email" /></div>
+          <div><label>Phone</label><input type="text" /></div>
+          <div><label>City</label><input type="text" /></div>
+          <div><label>State</label><input type="text" /></div>
+          <div><label>Pincode</label><input type="text" /></div>
+          <div><label>Occupation</label><input type="text" /></div>
+          <div><label>Employer</label><input type="text" /></div>
+
+          <div class="full-width"><label>Notes</label><textarea></textarea></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

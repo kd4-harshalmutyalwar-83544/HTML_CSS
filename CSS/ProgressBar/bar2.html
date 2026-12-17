@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Approval Workflow Progress</title>
+
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --primary: #0066ff;
+      --muted: #e8edff;
+      --text: #222;
+      --step-size: 56px;
+      --active: 1;
+    }
+
+    body{
+      font-family: Inter, system-ui, Arial;
+      background: #f7f9ff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    .progress-wrap{
+      width: min(950px, 96%);
+    }
+
+    h2{
+      text-align:center;
+      font-weight:600;
+      margin-bottom:18px;
+    }
+
+    .progressbar{
+      position: relative;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:30px 12px;
+      user-select:none;
+    }
+
+    .progressbar::before{
+      content:"";
+      position:absolute;
+      left: calc(var(--step-size)/2);
+      right: calc(var(--step-size)/2);
+      height:10px;
+      background:var(--muted);
+      top:50%;
+      transform:translateY(-50%);
+      border-radius:999px;
+    }
+
+    .progressbar::after{
+      content:"";
+      position:absolute;
+      left: calc(var(--step-size)/2);
+      height:10px;
+      background:linear-gradient(90deg, #0066ff, #0048cc);
+      top:50%;
+      transform:translateY(-50%);
+      border-radius:999px;
+      width: calc((var(--active) - 1) * 33.333%);
+      transition: width 0.3s ease;
+    }
+
+    ul.steps{
+      list-style:none;
+      display:flex;
+      width:100%;
+      justify-content:space-between;
+      padding:0;
+      margin:0;
+      z-index:5;
+    }
+
+    li.step{
+      width:var(--step-size);
+      height:var(--step-size);
+      flex:0 0 var(--step-size);
+      position:relative;
+      cursor:pointer;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .circle{
+      width:calc(var(--step-size) - 14px);
+      height:calc(var(--step-size) - 14px);
+      border-radius:50%;
+      background:white;
+      border:3px solid transparent;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:24px;
+      transition:0.3s;
+    }
+
+    .label{
+      position:absolute;
+      top:calc(var(--step-size) + 8px);
+      width:130px;
+      left:50%;
+      transform:translateX(-50%);
+      text-align:center;
+      font-size:13px;
+      color:#444;
+    }
+
+    /* states */
+    .step[data-state="completed"] .circle{
+      background:linear-gradient(#4f8aff, #0066ff);
+      color:white;
+      transform:scale(1.05);
+    }
+
+    .step[data-state="active"] .circle{
+      border-color:var(--primary);
+      color:var(--primary);
+      background:white;
+      transform:scale(1.1);
+      box-shadow:0 6px 14px rgba(0, 102, 255, 0.2);
+    }
+
+    .step[data-state="upcoming"] .circle{
+      color:#999;
+    }
+
+    @media(max-width:540px){
+      .label{ display:none; }
+      :root{ --step-size:48px; }
+    }
+
+    .controls{
+      margin-top:20px;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+    }
+
+    .btn{
+      padding:8px 16px;
+      border-radius:8px;
+      border:1px solid #ccc;
+      background:white;
+      cursor:pointer;
+    }
+    .btn.primary{
+      background:var(--primary);
+      color:white;
+      border:none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-wrap" id="workflowProgress" style="--active:1;">
+  <h2>Approval Workflow Progress</h2>
+
+  <nav class="progressbar">
+    <ul class="steps">
+
+      <!-- Step 1 -->
+      <li class="step" data-step="1">
+        <div class="circle">
+          <span class="material-symbols-outlined">upload</span>
+        </div>
+        <div class="label">User Submit</div>
+      </li>
+
+      <!-- Step 2 -->
+      <li class="step" data-step="2">
+        <div class="circle">
+          <span class="material-symbols-outlined">groups</span>
+        </div>
+        <div class="label">Negotiate Team</div>
+      </li>
+
+      <!-- Step 3 -->
+      <li class="step" data-step="3">
+        <div class="circle">
+          <span class="material-symbols-outlined">gavel</span>
+        </div>
+        <div class="label">Legal Approval</div>
+      </li>
+
+      <!-- Step 4 -->
+      <li class="step" data-step="4">
+        <div class="circle">
+          <span class="material-symbols-outlined">verified</span>
+        </div>
+        <div class="label">HOD Approval</div>
+      </li>
+
+    </ul>
+  </nav>
+
+  <!-- Demo control buttons -->
+  <div class="controls">
+    <button class="btn" id="prevBtn">Prev</button>
+    <button class="btn primary" id="nextBtn">Next</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const container = document.getElementById('workflowProgress');
+  const steps = Array.from(container.querySelectorAll('.step'));
+  const total = steps.length;
+
+  let active = 1;
+
+  function updateUI(){
+    active = Math.max(1, Math.min(total, active));
+    container.style.setProperty('--active', active);
+
+    steps.forEach(s => {
+      const n = Number(s.dataset.step);
+      if(n < active) s.dataset.state = "completed";
+      else if(n === active) s.dataset.state = "active";
+      else s.dataset.state = "upcoming";
+    });
+  }
+
+  steps.forEach(step => {
+    step.addEventListener('click', () => {
+      active = Number(step.dataset.step);
+      updateUI();
+    });
+  });
+
+  document.getElementById("prevBtn").onclick = () => { active--; updateUI(); };
+  document.getElementById("nextBtn").onclick = () => { active++; updateUI(); };
+
+  updateUI();
+})();
+</script>
+
+</body>
+</html>

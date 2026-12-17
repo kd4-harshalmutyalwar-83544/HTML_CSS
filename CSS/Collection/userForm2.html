@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Application Form</title>
+    <link rel="stylesheet" href="userForm2.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1>Loan Application Form</h1>
+            <p>Fill in all required details to proceed with your application</p>
+        </div>
+
+        <!-- USER INPUT FORM -->
+        <form id="loanForm" class="loan-form">
+            <div class="section-title">Personal Information</div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name *</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="middleName">Middle Name</label>
+                    <input type="text" id="middleName" name="middleName">
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name *</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dob">Date of Birth *</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+                <div class="form-group">
+                    <label for="gender">Gender *</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="maritalStatus">Marital Status *</label>
+                    <select id="maritalStatus" name="maritalStatus" required>
+                        <option value="">Select Status</option>
+                        <option value="single">Single</option>
+                        <option value="married">Married</option>
+                        <option value="divorced">Divorced</option>
+                        <option value="widowed">Widowed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="altPhone">Alternate Phone</label>
+                    <input type="tel" id="altPhone" name="altPhone">
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="address">Current Address *</label>
+                <textarea id="address" name="address" rows="3" required></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <input type="text" id="city" name="city" required>
+                </div>
+                <div class="form-group">
+                    <label for="state">State *</label>
+                    <input type="text" id="state" name="state" required>
+                </div>
+                <div class="form-group">
+                    <label for="zipCode">ZIP Code *</label>
+                    <input type="text" id="zipCode" name="zipCode" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nationality">Nationality *</label>
+                    <input type="text" id="nationality" name="nationality" required>
+                </div>
+                <div class="form-group">
+                    <label for="ssn">Social Security Number *</label>
+                    <input type="text" id="ssn" name="ssn" required>
+                </div>
+            </div>
+
+            <div class="section-title">Employment Details</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="employmentStatus">Employment Status *</label>
+                    <select id="employmentStatus" name="employmentStatus" required>
+                        <option value="">Select Status</option>
+                        <option value="employed">Employed</option>
+                        <option value="self-employed">Self-Employed</option>
+                        <option value="unemployed">Unemployed</option>
+                        <option value="retired">Retired</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="occupation">Occupation *</label>
+                    <input type="text" id="occupation" name="occupation" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="employer">Employer Name *</label>
+                    <input type="text" id="employer" name="employer" required>
+                </div>
+                <div class="form-group">
+                    <label for="workExperience">Years of Experience *</label>
+                    <input type="number" id="workExperience" name="workExperience" required>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="employerAddress">Employer Address *</label>
+                <textarea id="employerAddress" name="employerAddress" rows="2" required></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="monthlyIncome">Monthly Income ($) *</label>
+                    <input type="number" id="monthlyIncome" name="monthlyIncome" required>
+                </div>
+                <div class="form-group">
+                    <label for="additionalIncome">Additional Income ($)</label>
+                    <input type="number" id="additionalIncome" name="additionalIncome">
+                </div>
+            </div>
+
+            <div class="section-title">Loan Details</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="loanType">Loan Type *</label>
+                    <select id="loanType" name="loanType" required>
+                        <option value="">Select Loan Type</option>
+                        <option value="personal">Personal Loan</option>
+                        <option value="home">Home Loan</option>
+                        <option value="auto">Auto Loan</option>
+                        <option value="education">Education Loan</option>
+                        <option value="business">Business Loan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="loanAmount">Loan Amount ($) *</label>
+                    <input type="number" id="loanAmount" name="loanAmount" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="loanTenure">Loan Tenure (Months) *</label>
+                    <input type="number" id="loanTenure" name="loanTenure" required>
+                </div>
+                <div class="form-group">
+                    <label for="purpose">Purpose of Loan *</label>
+                    <select id="purpose" name="purpose" required>
+                        <option value="">Select Purpose</option>
+                        <option value="debt">Debt Consolidation</option>
+                        <option value="home">Home Purchase</option>
+                        <option value="renovation">Renovation</option>
+                        <option value="vehicle">Vehicle Purchase</option>
+                        <option value="education">Education</option>
+                        <option value="business">Business</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="loanDescription">Describe Your Loan Requirement *</label>
+                <textarea id="loanDescription" name="loanDescription" rows="3" required></textarea>
+            </div>
+
+            <div class="section-title">Financial Information</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="bankName">Bank Name *</label>
+                    <input type="text" id="bankName" name="bankName" required>
+                </div>
+                <div class="form-group">
+                    <label for="accountNumber">Account Number *</label>
+                    <input type="text" id="accountNumber" name="accountNumber" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="accountType">Account Type *</label>
+                    <select id="accountType" name="accountType" required>
+                        <option value="">Select Type</option>
+                        <option value="savings">Savings</option>
+                        <option value="current">Current</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ifscCode">IFSC Code *</label>
+                    <input type="text" id="ifscCode" name="ifscCode" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="creditScore">Credit Score *</label>
+                    <input type="number" id="creditScore" name="creditScore" required>
+                </div>
+                <div class="form-group">
+                    <label for="existingLoans">Existing Loans Count *</label>
+                    <input type="number" id="existingLoans" name="existingLoans" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="monthlyObligations">Monthly Obligations ($) *</label>
+                    <input type="number" id="monthlyObligations" name="monthlyObligations" required>
+                </div>
+                <div class="form-group">
+                    <label for="assets">Total Assets ($) *</label>
+                    <input type="number" id="assets" name="assets" required>
+                </div>
+            </div>
+
+            <div class="section-title">Property Details (if applicable)</div>
+
+            <div class="form-group">
+                <label class="radio-label">Do you own any property? *</label>
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="ownProperty" value="yes" required>
+                        <span>Yes</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="ownProperty" value="no" required>
+                        <span>No</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="propertyAddress">Property Address</label>
+                <textarea id="propertyAddress" name="propertyAddress" rows="2"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="propertyValue">Property Value ($)</label>
+                    <input type="number" id="propertyValue" name="propertyValue">
+                </div>
+                <div class="form-group">
+                    <label for="propertyType">Property Type</label>
+                    <select id="propertyType" name="propertyType">
+                        <option value="">Select Type</option>
+                        <option value="residential">Residential</option>
+                        <option value="commercial">Commercial</option>
+                        <option value="land">Land</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section-title">References</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="ref1Name">Reference 1 Name *</label>
+                    <input type="text" id="ref1Name" name="ref1Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="ref1Phone">Reference 1 Phone *</label>
+                    <input type="tel" id="ref1Phone" name="ref1Phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="ref1Relation">Relation *</label>
+                    <input type="text" id="ref1Relation" name="ref1Relation" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="ref2Name">Reference 2 Name *</label>
+                    <input type="text" id="ref2Name" name="ref2Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="ref2Phone">Reference 2 Phone *</label>
+                    <input type="tel" id="ref2Phone" name="ref2Phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="ref2Relation">Relation *</label>
+                    <input type="text" id="ref2Relation" name="ref2Relation" required>
+                </div>
+            </div>
+
+            <div class="section-title">Document Upload</div>
+
+            <div class="upload-grid">
+                <div class="file-upload-wrapper">
+                    <input type="file" id="idProof" name="idProof" required>
+                    <label for="idProof" class="file-upload-label">
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-text">
+                            <span class="upload-title">ID Proof *</span>
+                            <span class="upload-subtitle">Click to upload</span>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="file-upload-wrapper">
+                    <input type="file" id="incomeProof" name="incomeProof" required>
+                    <label for="incomeProof" class="file-upload-label">
+                        <div class="upload-icon">💰</div>
+                        <div class="upload-text">
+                            <span class="upload-title">Income Proof *</span>
+                            <span class="upload-subtitle">Click to upload</span>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="file-upload-wrapper">
+                    <input type="file" id="addressProof" name="addressProof" required>
+                    <label for="addressProof" class="file-upload-label">
+                        <div class="upload-icon">🏠</div>
+                        <div class="upload-text">
+                            <span class="upload-title">Address Proof *</span>
+                            <span class="upload-subtitle">Click to upload</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="section-title">Additional Preferences</div>
+
+            <div class="form-group">
+                <label class="checkbox-label">Communication Preferences *</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="commEmail" value="email" required>
+                        <span>Email</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="commSMS" value="sms">
+                        <span>SMS</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="commPhone" value="phone">
+                        <span>Phone</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="consent-box">
+                <label class="consent-label">
+                    <input type="checkbox" id="consent" name="consent" required>
+                    <span>I hereby declare that I have read all the terms and conditions carefully and agree to abide by them. I confirm that all information provided is accurate and complete to the best of my knowledge. *</span>
+                </label>
+            </div>
+
+            <div id="submitButtonContainer" class="submit-container" style="display: none;">
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </div>
+        </form>
+
+        <!-- EXTRACTED DATA FORM -->
+        <div class="extracted-section">
+            <div class="section-title">Extracted Document Data</div>
+            <p class="extracted-subtitle">This section will auto-populate when you upload a document with extractable data</p>
+            
+            <form id="extractedForm" class="extracted-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ext_field1">Document Type</label>
+                        <input type="text" id="ext_field1" name="ext_field1" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="ext_field2">Document Number</label>
+                        <input type="text" id="ext_field2" name="ext_field2" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ext_field3">Issue Date</label>
+                        <input type="text" id="ext_field3" name="ext_field3" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="ext_field4">Expiry Date</label>
+                        <input type="text" id="ext_field4" name="ext_field4" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ext_field5">Full Name</label>
+                        <input type="text" id="ext_field5" name="ext_field5" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="ext_field6">Father's Name</label>
+                        <input type="text" id="ext_field6" name="ext_field6" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="ext_field7">Address on Document</label>
+                    <textarea id="ext_field7" name="ext_field7" rows="2" readonly></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ext_field8">Date of Birth</label>
+                        <input type="text" id="ext_field8" name="ext_field8" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="ext_field9">Place of Birth</label>
+                        <input type="text" id="ext_field9" name="ext_field9" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ext_field10">Nationality</label>
+                        <input type="text" id="ext_field10" name="ext_field10" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="ext_field11">Gender</label>
+                        <input type="text" id="ext_field11" name="ext_field11" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ext_field12">Issuing Authority</label>
+                        <input type="text" id="ext_field12" name="ext_field12" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="ext_field13">Verification Code</label>
+                        <input type="text" id="ext_field13" name="ext_field13" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ext_field14">Blood Group</label>
+                        <input type="text" id="ext_field14" name="ext_field14" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="ext_field15">Identification Mark</label>
+                        <input type="text" id="ext_field15" name="ext_field15" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ext_field16">Emergency Contact</label>
+                        <input type="text" id="ext_field16" name="ext_field16" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="ext_field17">Email on Document</label>
+                        <input type="text" id="ext_field17" name="ext_field17" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ext_field18">Phone Number</label>
+                        <input type="text" id="ext_field18" name="ext_field18" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="ext_field19">Status</label>
+                        <input type="text" id="ext_field19" name="ext_field19" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="ext_field20">Additional Notes</label>
+                    <textarea id="ext_field20" name="ext_field20" rows="2" readonly></textarea>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="userForm2.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Responsive Form</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #f4f6ff;
+        font-family: "Segoe UI", Arial;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 25px;
+        background: white;
+        border-radius: 14px;
+        box-shadow: 0 6px 26px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        margin-top: 35px;
+        font-size: 20px;
+        color: #2a3f7b;
+        border-left: 5px solid #4c7dff;
+        padding-left: 10px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 5px;
+        color: #333;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: #4c7dff;
+        box-shadow: 0 0 4px rgba(76,125,255,0.4);
+    }
+
+    textarea {
+        resize: vertical;
+        height: 100px;
+    }
+
+    .inline-group {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-top: 8px;
+    }
+    
+    .inline-group label {
+        margin: 0;
+        font-weight: 500;
+    }
+
+    .submit-btn {
+        margin-top: 35px;
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: #4c7dff;
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+        background: #2a57d4;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1 style="text-align:center; margin-bottom:15px; color:#2a3f7b;">Full Application Form</h1>
+
+    <!-- SECTION 1 -->
+    <h2>Personal Information</h2>
+    <div class="grid">
+        <div>
+            <label>First Name</label>
+            <input type="text">
+        </div>
+
+        <div>
+            <label>Last Name</label>
+            <input type="text">
+        </div>
+
+        <div>
+            <label>Email</label>
+            <input type="email">
+        </div>
+
+        <div>
+            <label>Mobile Number</label>
+            <input type="text">
+        </div>
+
+        <div>
+            <label>Date of Birth</label>
+            <input type="date">
+        </div>
+
+        <div>
+            <label>Gender</label>
+            <select>
+                <option>Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Marital Status</label>
+            <select>
+                <option>Select</option>
+                <option>Single</option>
+                <option>Married</option>
+                <option>Divorced</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Nationality</label>
+            <input type="text">
+        </div>
+
+        <div style="grid-column:1/-1;">
+            <label>Address</label>
+            <textarea></textarea>
+        </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <h2>Professional Details</h2>
+    <div class="grid">
+
+        <div>
+            <label>Employment Status</label>
+            <select>
+                <option>Select</option>
+                <option>Full Time</option>
+                <option>Part Time</option>
+                <option>Self Employed</option>
+                <option>Unemployed</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Company Name</label>
+            <input type="text">
+        </div>
+
+        <div>
+            <label>Designation</label>
+            <input type="text">
+        </div>
+
+        <div>
+            <label>Years of Experience</label>
+            <input type="number">
+        </div>
+
+        <div>
+            <label>Monthly Income</label>
+            <input type="text">
+        </div>
+
+        <div>
+            <label>Work Email</label>
+            <input type="email">
+        </div>
+
+        <div style="grid-column:1/-1;">
+            <label>Work Address</label>
+            <textarea></textarea>
+        </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <h2>Loan / Requirement Information</h2>
+    <div class="grid">
+
+        <div>
+            <label>Loan Type</label>
+            <select>
+                <option>Select</option>
+                <option>Personal Loan</option>
+                <option>Home Loan</option>
+                <option>Business Loan</option>
+                <option>Vehicle Loan</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Loan Amount Required</label>
+            <input type="text">
+        </div>
+
+        <div>
+            <label>Loan Purpose</label>
+            <input type="text">
+        </div>
+
+        <div>
+            <label>Preferred Tenure (Months)</label>
+            <input type="number">
+        </div>
+
+        <div>
+            <label>Existing Loan?</label>
+            <div class="inline-group">
+                <label><input type="radio" name="existing"> Yes</label>
+                <label><input type="radio" name="existing"> No</label>
+            </div>
+        </div>
+
+        <div>
+            <label>Any EMI Delay?</label>
+            <div class="inline-group">
+                <label><input type="radio" name="emi"> Yes</label>
+                <label><input type="radio" name="emi"> No</label>
+            </div>
+        </div>
+
+        <div style="grid-column:1/-1;">
+            <label>Additional Comments</label>
+            <textarea></textarea>
+        </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <h2>Document Uploads</h2>
+    <div class="grid">
+
+        <div>
+            <label>Aadhar Card</label>
+            <input type="file">
+        </div>
+
+        <div>
+            <label>PAN Card</label>
+            <input type="file">
+        </div>
+
+        <div>
+            <label>Bank Statement</label>
+            <input type="file">
+        </div>
+
+        <div>
+            <label>Signature Upload</label>
+            <input type="file">
+        </div>
+
+        <div>
+            <label>Photo Upload</label>
+            <input type="file">
+        </div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <h2>Declaration</h2>
+    <div>
+        <label>
+            <input type="checkbox">  
+            I hereby declare that all the information provided is true.
+        </label>
+    </div>
+
+    <button class="submit-btn">Submit Form</button>
+</div>
+
+</body>
+</html>

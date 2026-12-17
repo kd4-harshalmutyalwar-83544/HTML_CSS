@@ -1,0 +1,110 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f4f7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.filter-buttons .btn {
+    padding: 8px 15px;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 6px;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.pending { background: #f0ad4e; }
+.completed { background: #5cb85c; }
+.rejected { background: #d9534f; }
+
+/* Search Box */
+.search-box {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.search-box input {
+    padding: 8px 12px;
+    width: 200px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.search-btn {
+    padding: 8px 15px;
+    margin-left: 8px;
+    background: #0275d8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+table th {
+    background: #0275d8;
+    color: white;
+}
+
+.action-btn {
+    padding: 6px 12px;
+    background: #0275d8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Status Badges */
+.badge {
+    padding: 5px 10px;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 12px;
+}
+
+.badge.pending { background: #f0ad4e; }
+.badge.completed { background: #5cb85c; }
+.badge.rejected { background: #d9534f; }

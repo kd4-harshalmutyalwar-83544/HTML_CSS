@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>4-step Shopping Progress Bar</title>
+
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --primary: #4f46e5; /* indigo */
+      --muted: #e6e7f8;
+      --text: #222;
+      --step-size: 56px;
+      --active: 1; /* default active step (1..4) - overridden by JS on load */
+    }
+
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #fbfbff;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .progress-wrap{
+      width: min(920px, 96%);
+    }
+
+    .title-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom: 18px;
+    }
+
+    h1{
+      font-size: 20px;
+      margin:0;
+      font-weight:600;
+    }
+
+    .hint{
+      font-size: 13px;
+      color:#666;
+    }
+
+    /* progress bar container */
+    .progressbar{
+      position: relative;
+      display: flex;
+      gap: 0;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 12px;
+      user-select: none;
+    }
+
+    /* background track */
+    .progressbar::before{
+      content:"";
+      position:absolute;
+      left: calc(var(--step-size) / 2);
+      right: calc(var(--step-size) / 2);
+      height: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--muted);
+      border-radius: 999px;
+      z-index: 0;
+    }
+
+    /* filled progress - uses CSS var --active (1..4) */
+    .progressbar::after{
+      content:"";
+      position:absolute;
+      left: calc(var(--step-size) / 2);
+      height: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, var(--primary), #7c3aed);
+      border-radius: 999px;
+      z-index: 1;
+      width: calc((var(--active) - 1) * 33.333%);
+      /* when active =1 -> 0% filled; active=4 -> 100% (33.333*3) */
+      transition: width 300ms cubic-bezier(.2,.9,.2,1);
+    }
+
+    ul.steps{
+      list-style:none;
+      display:flex;
+      gap: 0;
+      width:100%;
+      padding:0;
+      margin:0;
+      z-index: 2; /* above the track */
+      justify-content: space-between;
+      align-items:center;
+    }
+
+    li.step{
+      width: var(--step-size);
+      height: var(--step-size);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position: relative;
+      cursor: pointer;
+      text-align:center;
+      flex: 0 0 var(--step-size);
+      outline: none;
+    }
+
+    /* circle inside each step */
+    .step .circle{
+      width: calc(var(--step-size) - 14px);
+      height: calc(var(--step-size) - 14px);
+      border-radius: 50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: white;
+      box-shadow: 0 4px 10px rgba(20,20,40,0.06);
+      border: 3px solid transparent;
+      transition: transform 220ms, background 220ms, border-color 220ms;
+      font-size: 22px;
+    }
+
+    /* step label under icon (optional) */
+    .step .label{
+      position: absolute;
+      top: calc(var(--step-size) + 8px);
+      width: 100px;
+      transform: translateX(-50%);
+      left: 50%;
+      font-size: 13px;
+      color:#444;
+      white-space:nowrap;
+    }
+
+    /* states */
+    .step[data-state="completed"] .circle{
+      background: linear-gradient(180deg, #7c3aed, var(--primary));
+      color: white;
+      border-color: rgba(0,0,0,0.06);
+      transform: scale(1.02);
+    }
+
+    .step[data-state="active"] .circle{
+      background: white;
+      color: var(--primary);
+      border-color: var(--primary);
+      transform: scale(1.06);
+      box-shadow: 0 8px 22px rgba(79,70,229,0.18);
+    }
+
+    .step[data-state="upcoming"] .circle{
+      background: white;
+      color: #8b8b9b;
+      border-color: transparent;
+      transform: scale(1);
+    }
+
+    /* focus ring for keyboard */
+    .step:focus-visible .circle{
+      box-shadow: 0 0 0 4px rgba(79,70,229,0.12);
+    }
+
+    /* make labels responsive - hide on small screens */
+    @media (max-width:520px){
+      .step .label{ display:none; }
+      :root{ --step-size:48px; }
+    }
+
+    /* Small control buttons (demo only) */
+    .controls{
+      margin-top: 18px;
+      display:flex;
+      gap:8px;
+      justify-content:flex-end;
+    }
+
+    .btn{
+      padding: 8px 12px;
+      border-radius:8px;
+      background: white;
+      border: 1px solid #e6e6f0;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn.primary{
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      box-shadow: 0 6px 18px rgba(99,102,241,0.12);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap" id="shoppingProgress" style="--active:1;">
+    <div class="title-row">
+      <h1>Checkout progress</h1>
+      <div class="hint">Click a step to jump</div>
+    </div>
+
+    <nav class="progressbar" aria-label="Checkout progress">
+      <ul class="steps" role="list">
+        <li class="step" data-step="1" role="button" tabindex="0" aria-current="step">
+          <span class="circle" aria-hidden="true">
+            <span class="material-symbols-outlined">shopping_cart</span>
+          </span>
+          <div class="label">Cart</div>
+        </li>
+
+        <li class="step" data-step="2" role="button" tabindex="0">
+          <span class="circle" aria-hidden="true">
+            <span class="material-symbols-outlined">location_on</span>
+          </span>
+          <div class="label">Address</div>
+        </li>
+
+        <li class="step" data-step="3" role="button" tabindex="0">
+          <span class="circle" aria-hidden="true">
+            <span class="material-symbols-outlined">payment</span>
+          </span>
+          <div class="label">Payment</div>
+        </li>
+
+        <li class="step" data-step="4" role="button" tabindex="0">
+          <span class="circle" aria-hidden="true">
+            <span class="material-symbols-outlined">check_circle</span>
+          </span>
+          <div class="label">Done</div>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- demo control buttons -->
+    <div class="controls" aria-hidden="true">
+      <button class="btn" id="prevBtn">Prev</button>
+      <button class="btn primary" id="nextBtn">Next</button>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const container = document.getElementById('shoppingProgress');
+      const steps = Array.from(container.querySelectorAll('.step'));
+      const total = steps.length;
+      // initialize from inline style or default
+      let active = Number(getComputedStyle(container).getPropertyValue('--active')) || 1;
+
+      function updateUI(){
+        // clamp active
+        active = Math.max(1, Math.min(total, Math.round(active)));
+        // set css var
+        container.style.setProperty('--active', String(active));
+        // update step states & aria
+        steps.forEach(s => {
+          const n = Number(s.dataset.step);
+          s.setAttribute('aria-current', n === active ? 'step' : 'false');
+          if(n < active){
+            s.dataset.state = 'completed';
+          } else if(n === active){
+            s.dataset.state = 'active';
+          } else {
+            s.dataset.state = 'upcoming';
+          }
+        });
+      }
+
+      // click & keyboard support
+      steps.forEach(s => {
+        s.addEventListener('click', () => {
+          active = Number(s.dataset.step);
+          updateUI();
+        });
+        s.addEventListener('keydown', (e) => {
+          if(e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            active = Number(s.dataset.step);
+            updateUI();
+          }
+        });
+      });
+
+      // demo prev / next
+      const prev = document.getElementById('prevBtn');
+      const next = document.getElementById('nextBtn');
+      prev.addEventListener('click', () => { active = active - 1; updateUI(); });
+      next.addEventListener('click', () => { active = active + 1; updateUI(); });
+
+      // init
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
